@@ -54,4 +54,16 @@ class RecapPeriodPolicy
         return (int) $user->id === (int) $recapPeriod->farmer_id
             && $recapPeriod->status === 'closed';
     }
+
+    /**
+     * Tentukan apakah pengguna dapat melihat halaman nota resmi (F-12).
+     * Hanya petani atau pedagang terkait, dan hanya setelah periode berstatus 'closed' atau 'paid'.
+     */
+    public function viewReceipt(User $user, RecapPeriod $recapPeriod): bool
+    {
+        $isParticipant = (int) $user->id === (int) $recapPeriod->farmer_id
+            || (int) $user->id === (int) $recapPeriod->trader_id;
+
+        return $isParticipant && in_array($recapPeriod->status, ['closed', 'paid'], true);
+    }
 }

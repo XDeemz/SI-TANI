@@ -143,4 +143,27 @@ class RecapPeriodController extends Controller
                 . " {$commodityUnit}/hari telah dikembalikan ke komoditas terkait."
             );
     }
+
+    /**
+     * Tampilkan halaman nota resmi siap cetak/simpan (F-12) saat periode sudah 'closed' atau 'paid'.
+     */
+    public function receipt(RecapPeriod $recapPeriod): View
+    {
+        $this->authorize('viewReceipt', $recapPeriod);
+
+        $recapPeriod->load([
+            'commodity',
+            'commodityOffer',
+            'farmer',
+            'trader',
+            'recapItems' => function ($query) {
+                $query->orderBy('transaction_date', 'asc');
+            },
+        ]);
+
+        $totalWeight = round((float) $recapPeriod->recapItems->sum('net_weight'), 2);
+        $formatRupiah = fn (float|int|string|null $amount): string => RecapPeriod::formatRupiah($amount);
+
+        return view('recap-periods.receipt', compact('recapPeriod', 'totalWeight', 'formatRupiah'));
+    }
 }
