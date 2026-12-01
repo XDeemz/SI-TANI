@@ -396,7 +396,9 @@
                                 @elseif ($recapPeriod->status === 'closed')
                                     Nominal di atas merupakan <strong>tagihan final</strong> dan tabel rekap telah dikunci. Silakan selesaikan pembayaran non-integrasi sesuai metode pembayaran petani di samping.
                                 @elseif ($recapPeriod->status === 'paid')
-                                    Tagihan final telah dinyatakan <strong>Lunas / Selesai</strong>.
+                                    Tagihan final telah dinyatakan <strong>Lunas / Selesai</strong>. Kapasitas harian terkunci sebesar
+                                    <strong>{{ number_format((float) $recapPeriod->locked_capacity, 2, ',', '.') }} {{ $recapPeriod->commodity->unit }}/hari</strong>
+                                    telah dikembalikan ke komoditas terkait.
                                 @endif
                             </p>
                         </div>
@@ -468,19 +470,19 @@
                             </div>
                         </div>
 
-                        {{-- Slot Aksi Modul D (Persiapan F-11 Konfirmasi Pelunasan & F-12 Lihat Nota) --}}
-                        <div id="billing-action-slot" class="pt-3 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        {{-- Slot Aksi Modul D (F-11 Konfirmasi Pelunasan & Persiapan F-12 Lihat Nota) --}}
+                        <div id="billing-action-slot" class="pt-3 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             @if ($recapPeriod->status === 'closed')
                                 <p class="text-[11px] text-amber-800 font-medium">
                                     @if ($isFarmer)
-                                        Siap dikonfirmasi lunas setelah pembayaran Tunai / QRIS diterima di luar sistem.
+                                        Konfirmasi pelunasan setelah pembayaran Tunai / QRIS diterima di luar sistem (atau untuk menyelesaikan kontrak yang dibatalkan).
                                     @else
-                                        Silakan lakukan pembayaran sesuai metode petani dan tunggu konfirmasi pelunasan dari petani.
+                                        Tagihan sedang menunggu konfirmasi pelunasan dari petani setelah pembayaran Tunai / QRIS dilakukan di luar sistem.
                                     @endif
                                 </p>
                             @elseif ($recapPeriod->status === 'paid')
                                 <p class="text-[11px] text-purple-800 font-medium">
-                                    Pelunasan telah tercatat pada sistem.
+                                    Status <strong>Lunas / Selesai</strong> tercatat{{ $recapPeriod->paid_at ? ' pada ' . $recapPeriod->paid_at->translatedFormat('d M Y, H:i') : '' }}. Kapasitas harian ({{ number_format((float) $recapPeriod->locked_capacity, 2, ',', '.') }} {{ $recapPeriod->commodity->unit }}/hari) telah dikembalikan.
                                 </p>
                             @else
                                 <p class="text-[11px] text-gray-500">
@@ -489,7 +491,25 @@
                             @endif
 
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                {{-- Slot F-11: Tombol "Tandai Lunas / Selesai" khusus Petani saat status === 'closed' --}}
+                                @if ($isFarmer && $recapPeriod->status === 'closed')
+                                    <form
+                                        action="{{ route('rekap.mark-paid', $recapPeriod) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Tandai transaksi ini sebagai Lunas / Selesai? Aksi ini bersifat final (mengonfirmasi pembayaran Tunai/QRIS telah diterima di luar sistem atau menyelesaikan kontrak yang dibatalkan) dan otomatis mengembalikan kapasitas terkunci sebesar {{ number_format((float) $recapPeriod->locked_capacity, 2, ',', '.') }} {{ $recapPeriod->commodity->unit }}/hari ke komoditas.');"
+                                    >
+                                        @csrf
+                                        @method('PATCH')
+                                        <button
+                                            type="submit"
+                                            class="inline-flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold hover:bg-emerald-700 transition shadow-sm gap-1.5 whitespace-nowrap"
+                                        >
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            Tandai Lunas / Selesai
+                                        </button>
+                                    </form>
+                                @endif
                                 {{-- Slot F-12: Tombol "Lihat Nota" saat status in ['closed', 'paid'] --}}
                             </div>
                         </div>

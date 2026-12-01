@@ -47,11 +47,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('offers/{offer}', [TraderCommodityOfferController::class, 'destroy'])->name('offers.destroy');
     });
 
-    // Modul Rekapitulasi: Tab Rekap Terpisah per Pasangan (F-07) & Siklus Periode (F-08) & Sheet Harian (F-09)
+    // Modul Rekapitulasi: Tab Rekap Terpisah per Pasangan (F-07) & Siklus Periode (F-08) & Sheet Harian (F-09) & Pelunasan (F-11)
     Route::get('/rekap', [RecapPeriodController::class, 'index'])->name('rekap.index');
     Route::get('/rekap/{recapPeriod}', [RecapPeriodController::class, 'show'])->name('rekap.show');
     Route::match(['patch', 'post'], '/rekap/{recapPeriod}/start', [RecapPeriodController::class, 'start'])->name('rekap.start');
     Route::match(['patch', 'post'], '/rekap/{recapPeriod}/close', [RecapPeriodController::class, 'close'])->name('rekap.close');
+    Route::match(['patch', 'post'], '/rekap/{recapPeriod}/mark-paid', [RecapPeriodController::class, 'markAsPaid'])->name('rekap.mark-paid');
     Route::post('/rekap/{recapPeriod}/items', [RecapItemController::class, 'store'])->name('rekap.items.store');
     Route::match(['put', 'patch'], '/rekap/{recapPeriod}/items/{recapItem}', [RecapItemController::class, 'update'])->name('rekap.items.update');
     Route::delete('/rekap/{recapPeriod}/items/{recapItem}', [RecapItemController::class, 'destroy'])->name('rekap.items.destroy');
@@ -60,6 +61,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/recap-periods/{recapPeriod}', [RecapPeriodController::class, 'show'])->name('recap-periods.show');
     Route::match(['patch', 'post'], '/recap-periods/{recapPeriod}/start', [RecapPeriodController::class, 'start'])->name('recap-periods.start');
     Route::match(['patch', 'post'], '/recap-periods/{recapPeriod}/close', [RecapPeriodController::class, 'close'])->name('recap-periods.close');
+    Route::match(['patch', 'post'], '/recap-periods/{recapPeriod}/mark-paid', [RecapPeriodController::class, 'markAsPaid'])->name('recap-periods.mark-paid');
     Route::post('/recap-periods/{recapPeriod}/items', [RecapItemController::class, 'store'])->name('recap-periods.items.store');
     Route::match(['put', 'patch'], '/recap-periods/{recapPeriod}/items/{recapItem}', [RecapItemController::class, 'update'])->name('recap-periods.items.update');
     Route::delete('/recap-periods/{recapPeriod}/items/{recapItem}', [RecapItemController::class, 'destroy'])->name('recap-periods.items.destroy');

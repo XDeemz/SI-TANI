@@ -44,4 +44,14 @@ class RecapPeriodPolicy
         return (int) $user->id === (int) $recapPeriod->trader_id
             && $recapPeriod->status === 'active';
     }
+
+    /**
+     * Tentukan apakah petani dapat menandai periode rekap sebagai lunas/selesai (closed -> paid).
+     * Hanya petani terkait (farmer_id) dan hanya jika status saat ini 'closed'.
+     */
+    public function markAsPaid(User $user, RecapPeriod $recapPeriod): bool
+    {
+        return (int) $user->id === (int) $recapPeriod->farmer_id
+            && $recapPeriod->status === 'closed';
+    }
 }

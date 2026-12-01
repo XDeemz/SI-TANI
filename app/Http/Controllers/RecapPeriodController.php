@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Commodity;
 use App\Models\RecapPeriod;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class RecapPeriodController extends Controller
@@ -97,5 +99,48 @@ class RecapPeriodController extends Controller
         ]);
 
         return back()->with('success', 'Periode rekapitulasi berhasil diakhiri dan dikunci. Total tagihan akhir sebesar ' . RecapPeriod::formatRupiah($totalAmount) . ' telah difinalisasi.');
+    }
+
+    /**
+     * Tandai periode rekap sebagai Lunas / Selesai oleh petani (closed -> paid)
+     * serta kembalikan locked_capacity ke sisa kapasitas komoditas secara atomik.
+     */
+    public function markAsPaid(RecapPeriod $recapPeriod): RedirectResponse
+    {
+        $this->authorize('markAsPaid', $recapPeriod);
+
+        $commodityUnit = 'kg';
+
+        DB::transaction(function () use ($recapPeriod, &$commodityUnit) {
+            $lockedPeriod = RecapPeriod::whereKey($recapPeriod->id)->lockForUpdate()->firstOrFail();
+
+            if ($lockedPeriod->status !== 'closed') {
+                abort(403, 'Periode rekapitulasi tidak dalam status menunggu pembayaran.');
+            }
+
+            $commodity = Commodity::whereKey($lockedPeriod->commodity_id)->lockForUpdate()->firstOrFail();
+
+            $lockedPeriod->update([
+                'status' => 'paid',
+                'paid_at' => now(),
+            ]);
+
+            $commodity->remaining_daily_capacity = min(
+                (float) $commodity->initial_daily_capacity,
+                round((float) $commodity->remaining_daily_capacity + (float) $lockedPeriod->locked_capacity, 2)
+            );
+            $commodity->save();
+
+            $commodityUnit = $commodity->unit;
+        });
+
+        return redirect()
+            ->route('rekap.show', $recapPeriod)
+            ->with(
+                'success',
+                'Transaksi berhasil ditandai Lunas / Selesai. Kapasitas harian komoditas sebesar '
+                . number_format((float) $recapPeriod->locked_capacity, 2, ',', '.')
+                . " {$commodityUnit}/hari telah dikembalikan ke komoditas terkait."
+            );
     }
 }
