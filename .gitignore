@@ -27,6 +27,7 @@ Thumbs.db
 /.agents
 /.gemini
 /.antigravity
+/docs/
 
 # File sistem operasi (macOS / Windows)
 .DS_Store
