@@ -56,7 +56,7 @@
 
         <div>
             <x-input-label for="payment_info" :value="__('Informasi Rekening / Instruksi Pembayaran (QRIS / Bank)')" />
-            <textarea id="payment_info" name="payment_info" rows="3" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm" placeholder="Contoh: Transfer Bank Mandiri 123-456-7890 a.n. Budi Santoso atau scan QRIS saat serah terima">{{ old('payment_info', $user->payment_info) }}</textarea>
+            <textarea id="payment_info" name="payment_info" rows="3" class="mt-1 block w-full border-neutral-200 focus:border-brand-800 focus:ring-brand-800 rounded-[6px] font-sans text-neutral-900 shadow-sm text-sm" placeholder="Contoh: Transfer Bank Mandiri 123-456-7890 a.n. Budi Santoso atau scan QRIS saat serah terima">{{ old('payment_info', $user->payment_info) }}</textarea>
             <p class="mt-1 text-xs text-gray-500">Informasi ini akan ditampilkan pada tab rekapitulasi dan nota ketika Anda bertindak sebagai Petani penerima pembayaran.</p>
             <x-input-error class="mt-2" :messages="$errors->get('payment_info')" />
         </div>

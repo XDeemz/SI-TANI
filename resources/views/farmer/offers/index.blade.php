@@ -3,217 +3,182 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <div class="flex items-center gap-2 mb-1">
-                    <span class="inline-block px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded-full">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold bg-farmer-100 text-farmer-700 rounded-full">
+                        <x-ui.icon name="leaf" class="w-3.5 h-3.5 text-farmer-700" />
                         Mode Petani
                     </span>
-                    <span class="text-gray-400">&bull;</span>
-                    <span class="text-xs text-gray-500">Peninjauan Kontrak Pra-Panen</span>
+                    <span class="text-neutral-500">&bull;</span>
+                    <span class="text-xs text-neutral-500">Peninjauan Kontrak Pra-Panen</span>
                 </div>
-                <h2 class="font-bold text-2xl text-gray-800 leading-tight">
+                <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
                     {{ __('Tawaran Masuk') }}
                 </h2>
-                <p class="text-sm text-gray-500 mt-0.5">
+                <p class="text-sm text-neutral-700 mt-0.5">
                     Tinjau dan proses penawaran estimasi kuota harian dan harga dari pedagang untuk komoditas Anda.
                 </p>
             </div>
             <div>
-                <a href="{{ route('farmer.commodities.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-lg font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition shadow-sm">
-                    <svg class="w-4 h-4 mr-1.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                    </svg>
+                <x-ui.button href="{{ route('farmer.commodities.index') }}" variant="secondary" size="lg" icon="box">
                     Komoditas Saya
-                </a>
+                </x-ui.button>
             </div>
         </div>
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 xl:px-20 space-y-6">
 
             {{-- Flash Messages --}}
             @if (session('success'))
-                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg shadow-sm flex items-center justify-between">
-                    <div class="flex items-center">
-                        <svg class="h-5 w-5 text-emerald-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                        </svg>
-                        <p class="text-sm font-medium text-emerald-800">{{ session('success') }}</p>
-                    </div>
+                <div class="bg-[#23834B]/10 border-l-4 border-success p-4 rounded-r-xl flex items-center gap-3">
+                    <x-ui.icon name="check" class="w-5 h-5 text-success shrink-0" />
+                    <p class="text-sm font-medium text-neutral-900">{{ session('success') }}</p>
                 </div>
             @endif
 
             @if (session('error'))
-                <div class="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-lg shadow-sm flex items-center justify-between">
-                    <div class="flex items-center">
-                        <svg class="h-5 w-5 text-rose-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
-                        </svg>
-                        <p class="text-sm font-medium text-rose-800">{{ session('error') }}</p>
-                    </div>
+                <div class="bg-[#C43D3D]/10 border-l-4 border-error p-4 rounded-r-xl flex items-center gap-3">
+                    <x-ui.icon name="exclamation" class="w-5 h-5 text-error shrink-0" />
+                    <p class="text-sm font-medium text-error">{{ session('error') }}</p>
                 </div>
             @endif
 
             @if ($errors->any())
-                <div class="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-lg shadow-sm">
-                    <div class="flex items-start">
-                        <svg class="h-5 w-5 text-rose-500 mr-3 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
-                        </svg>
-                        <div>
-                            <p class="text-sm font-semibold text-rose-800">Terdapat kesalahan pada formulir tawaran:</p>
-                            <ul class="mt-1 list-disc list-inside text-xs text-rose-700">
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
+                <div class="bg-[#C43D3D]/10 border-l-4 border-error p-4 rounded-r-xl flex items-start gap-3">
+                    <x-ui.icon name="exclamation" class="w-5 h-5 text-error shrink-0 mt-0.5" />
+                    <div>
+                        <p class="text-sm font-semibold text-error">Terdapat kesalahan pada formulir tawaran:</p>
+                        <ul class="mt-1 list-disc list-inside text-xs text-error">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
                 </div>
             @endif
 
             {{-- Filter Status Tabs --}}
-            <div class="flex items-center gap-2 border-b border-gray-200 pb-2 overflow-x-auto">
-                <a href="{{ route('farmer.offers.index') }}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ !request('status') ? 'bg-emerald-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100' }}">
+            <div class="flex items-center gap-2 border-b border-neutral-200 pb-3 overflow-x-auto">
+                <a href="{{ route('farmer.offers.index') }}" class="px-3.5 py-1.5 rounded-[6px] text-xs font-semibold transition {{ !request('status') ? 'bg-farmer-700 text-white' : 'text-neutral-700 hover:bg-neutral-0 border border-transparent hover:border-neutral-200' }}">
                     Semua ({{ $counts['all'] }})
                 </a>
-                <a href="{{ route('farmer.offers.index', ['status' => 'pending']) }}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ request('status') === 'pending' ? 'bg-amber-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100' }}">
+                <a href="{{ route('farmer.offers.index', ['status' => 'pending']) }}" class="px-3.5 py-1.5 rounded-[6px] text-xs font-semibold transition {{ request('status') === 'pending' ? 'bg-warning text-white' : 'text-neutral-700 hover:bg-neutral-0 border border-transparent hover:border-neutral-200' }}">
                     Menunggu ({{ $counts['pending'] }})
                 </a>
-                <a href="{{ route('farmer.offers.index', ['status' => 'approved']) }}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ request('status') === 'approved' ? 'bg-emerald-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100' }}">
+                <a href="{{ route('farmer.offers.index', ['status' => 'approved']) }}" class="px-3.5 py-1.5 rounded-[6px] text-xs font-semibold transition {{ request('status') === 'approved' ? 'bg-success text-white' : 'text-neutral-700 hover:bg-neutral-0 border border-transparent hover:border-neutral-200' }}">
                     Disetujui ({{ $counts['approved'] }})
                 </a>
-                <a href="{{ route('farmer.offers.index', ['status' => 'rejected']) }}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition {{ request('status') === 'rejected' ? 'bg-rose-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100' }}">
+                <a href="{{ route('farmer.offers.index', ['status' => 'rejected']) }}" class="px-3.5 py-1.5 rounded-[6px] text-xs font-semibold transition {{ request('status') === 'rejected' ? 'bg-error text-white' : 'text-neutral-700 hover:bg-neutral-0 border border-transparent hover:border-neutral-200' }}">
                     Ditolak ({{ $counts['rejected'] }})
                 </a>
             </div>
 
-            {{-- Table / Cards Tawaran --}}
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-xl border border-gray-100">
+            {{-- Table Tawaran --}}
+            <x-ui.card padding="p-0" class="overflow-hidden">
                 @if ($offers->isEmpty())
                     <div class="p-12 text-center">
-                        <div class="w-16 h-16 mx-auto mb-4 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
-                            </svg>
+                        <div class="w-16 h-16 mx-auto mb-4 bg-farmer-100 text-farmer-700 rounded-full flex items-center justify-center">
+                            <x-ui.icon name="document" class="w-8 h-8 text-farmer-700" />
                         </div>
-                        <h3 class="text-lg font-bold text-gray-800">Tidak Ada Tawaran Masuk</h3>
-                        <p class="text-sm text-gray-500 mt-1 max-w-md mx-auto">
+                        <h3 class="font-heading text-lg font-bold text-neutral-900">Tidak Ada Tawaran Masuk</h3>
+                        <p class="text-sm text-neutral-700 mt-1 max-w-md mx-auto">
                             Saat ini belum ada tawaran dari pedagang yang sesuai dengan kriteria filter yang Anda pilih.
                         </p>
                     </div>
                 @else
                     <div class="overflow-x-auto">
-                        <table class="min-w-full divide-y divide-gray-200 text-sm">
-                            <thead class="bg-gray-50">
+                        <table class="min-w-full divide-y divide-neutral-200 text-sm">
+                            <thead class="bg-neutral-50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                    <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-neutral-700 uppercase tracking-wider">
                                         Komoditas
                                     </th>
-                                    <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                    <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-neutral-700 uppercase tracking-wider">
                                         Pedagang
                                     </th>
-                                    <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                    <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-neutral-700 uppercase tracking-wider">
                                         Kapasitas Diajukan
                                     </th>
-                                    <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                    <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-neutral-700 uppercase tracking-wider">
                                         Harga Penawaran
                                     </th>
-                                    <th scope="col" class="px-6 py-3.5 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                    <th scope="col" class="px-6 py-3.5 text-center text-xs font-semibold text-neutral-700 uppercase tracking-wider">
                                         Status
                                     </th>
-                                    <th scope="col" class="px-6 py-3.5 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                    <th scope="col" class="px-6 py-3.5 text-right text-xs font-semibold text-neutral-700 uppercase tracking-wider">
                                         Aksi Keputusan
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody class="bg-white divide-y divide-gray-200">
+                            <tbody class="bg-neutral-0 divide-y divide-neutral-200">
                                 @foreach ($offers as $offer)
-                                    <tr class="hover:bg-gray-50/80 transition" x-data="{ showAcceptModal: false, showRejectModal: false }">
+                                    <tr class="hover:bg-neutral-50 transition" x-data="{ showAcceptModal: false, showRejectModal: false }">
                                         {{-- Komoditas --}}
                                         <td class="px-6 py-4 whitespace-normal max-w-xs">
-                                            <div class="font-bold text-gray-900">
+                                            <div class="font-bold text-neutral-900">
                                                 {{ $offer->commodity->name }}
                                             </div>
-                                            <div class="text-xs text-gray-500 mt-0.5">
+                                            <div class="text-xs text-neutral-500 mt-0.5 tabular-nums">
                                                 Sisa Kapasitas Saat Ini:
-                                                <span class="font-semibold text-emerald-700">
+                                                <span class="font-semibold text-farmer-700">
                                                     {{ number_format($offer->commodity->remaining_daily_capacity, 2, ',', '.') }} {{ $offer->commodity->unit }}/hari
                                                 </span>
                                             </div>
 
-                                            {{-- Catatan / Alasan dari Petani jika tawaran sudah diproses --}}
                                             @if ($offer->farmer_notes && in_array($offer->status, ['approved', 'rejected']))
-                                                <div class="mt-2.5 p-2 rounded-lg text-xs {{ $offer->status === 'approved' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200' }}">
-                                                    <span class="font-semibold block {{ $offer->status === 'approved' ? 'text-emerald-800' : 'text-rose-800' }}">
+                                                <div class="mt-2.5 p-2.5 rounded-lg text-xs {{ $offer->status === 'approved' ? 'bg-farmer-100 text-neutral-900 border border-farmer-500/25' : 'bg-[#C43D3D]/10 text-neutral-900 border border-error/25' }}">
+                                                    <span class="font-semibold block {{ $offer->status === 'approved' ? 'text-farmer-700' : 'text-error' }}">
                                                         {{ $offer->status === 'approved' ? 'Catatan Petani:' : 'Alasan Penolakan Petani:' }}
                                                     </span>
-                                                    <span class="text-gray-700 block mt-0.5 whitespace-pre-line">{{ $offer->farmer_notes }}</span>
+                                                    <span class="text-neutral-700 block mt-0.5 whitespace-pre-line">{{ $offer->farmer_notes }}</span>
                                                 </div>
                                             @endif
                                         </td>
 
                                         {{-- Pedagang --}}
                                         <td class="px-6 py-4 whitespace-nowrap">
-                                            <div class="font-semibold text-gray-900">
+                                            <div class="font-semibold text-neutral-900">
                                                 {{ $offer->trader->name }}
                                             </div>
-                                            <div class="text-xs text-gray-500 mt-0.5">
+                                            <div class="text-xs text-neutral-500 mt-0.5 flex items-center gap-1 tabular-nums">
                                                 @if ($offer->trader->phone)
-                                                    <span>📞 {{ $offer->trader->phone }}</span>
+                                                    <x-ui.icon name="phone-call" class="w-3.5 h-3.5 text-neutral-500" />
+                                                    <span>{{ $offer->trader->phone }}</span>
                                                 @else
-                                                    <span>✉️ {{ $offer->trader->email }}</span>
+                                                    <span>{{ $offer->trader->email }}</span>
                                                 @endif
                                             </div>
                                         </td>
 
                                         {{-- Kapasitas Diajukan --}}
-                                        <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">
+                                        <td class="px-6 py-4 whitespace-nowrap font-medium text-neutral-900 tabular-nums">
                                             {{ number_format($offer->offered_daily_capacity, 2, ',', '.') }} {{ $offer->commodity->unit }}/hari
                                         </td>
 
                                         {{-- Harga Penawaran --}}
-                                        <td class="px-6 py-4 whitespace-nowrap font-semibold text-emerald-700">
+                                        <td class="px-6 py-4 whitespace-nowrap font-semibold text-farmer-700 tabular-nums">
                                             Rp {{ number_format($offer->offered_price, 2, ',', '.') }}/{{ $offer->commodity->unit }}
                                         </td>
 
                                         {{-- Status --}}
                                         <td class="px-6 py-4 whitespace-nowrap text-center">
-                                            @if ($offer->status === 'pending')
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
-                                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5 animate-pulse"></span>
-                                                    Menunggu Keputusan
-                                                </span>
-                                            @elseif ($offer->status === 'approved')
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
-                                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
-                                                    Disetujui
-                                                </span>
-                                            @else
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
-                                                    Ditolak
-                                                </span>
-                                            @endif
+                                            <x-ui.status-badge
+                                                :status="$offer->status"
+                                                :label="$offer->status === 'pending' ? 'Menunggu Keputusan' : null"
+                                            />
                                         </td>
 
                                         {{-- Aksi Keputusan --}}
                                         <td class="px-6 py-4 whitespace-nowrap text-right font-medium">
                                             @if ($offer->status === 'pending')
                                                 <div class="flex items-center justify-end gap-2">
-                                                    {{-- Tombol Terima Tawaran --}}
-                                                    <button type="button"
-                                                            @click="showAcceptModal = true"
-                                                            class="inline-flex items-center px-3 py-1.5 bg-emerald-600 text-white hover:bg-emerald-700 rounded-md text-xs font-semibold transition shadow-sm"
-                                                            title="Setujui tawaran dan mulai kontrak">
+                                                    <x-ui.button type="button" context="farmer" size="sm" @click="showAcceptModal = true" title="Setujui tawaran dan mulai kontrak">
                                                         Terima Tawaran
-                                                    </button>
+                                                    </x-ui.button>
 
-                                                    {{-- Tombol Tolak Tawaran --}}
-                                                    <button type="button"
-                                                            @click="showRejectModal = true"
-                                                            class="inline-flex items-center px-3 py-1.5 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-md text-xs font-semibold transition"
-                                                            title="Tolak tawaran">
+                                                    <x-ui.button type="button" variant="danger" size="sm" @click="showRejectModal = true" title="Tolak tawaran">
                                                         Tolak
-                                                    </button>
+                                                    </x-ui.button>
                                                 </div>
 
                                                 {{-- Modal Terima Tawaran --}}
@@ -233,7 +198,7 @@
                                                              x-transition:leave-start="opacity-100"
                                                              x-transition:leave-end="opacity-0"
                                                              @click="showAcceptModal = false"
-                                                             class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+                                                             class="fixed inset-0 bg-neutral-900/50 transition-opacity"
                                                              aria-hidden="true"></div>
 
                                                         <div x-show="showAcceptModal"
@@ -243,78 +208,67 @@
                                                              x-transition:leave="ease-in duration-200"
                                                              x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
                                                              x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                                                             class="relative inline-block w-full max-w-lg p-6 my-8 overflow-hidden text-left align-middle bg-white rounded-xl shadow-xl transform transition-all border border-gray-100">
-                                                            
+                                                             class="relative inline-block w-full max-w-lg p-6 my-8 overflow-hidden text-left align-middle bg-neutral-0 rounded-xl shadow-xl transform transition-all border border-neutral-200">
                                                             <form action="{{ route('farmer.offers.accept', $offer) }}" method="POST">
                                                                 @csrf
                                                                 @method('PATCH')
 
                                                                 <div class="flex items-center gap-3 mb-4">
-                                                                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                                                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                                                        </svg>
+                                                                    <div class="w-10 h-10 rounded-full bg-farmer-100 text-farmer-700 flex items-center justify-center shrink-0">
+                                                                        <x-ui.icon name="check" class="w-5 h-5 text-farmer-700" />
                                                                     </div>
                                                                     <div>
-                                                                        <h3 class="text-lg font-bold text-gray-900" id="modal-title-accept-{{ $offer->id }}">
+                                                                        <h3 class="font-heading text-lg font-bold text-neutral-900" id="modal-title-accept-{{ $offer->id }}">
                                                                             Terima Tawaran Pedagang
                                                                         </h3>
-                                                                        <p class="text-xs text-gray-500">
+                                                                        <p class="text-xs text-neutral-500">
                                                                             Konfirmasi persetujuan kontrak pra-panen dengan mitra pedagang.
                                                                         </p>
                                                                     </div>
                                                                 </div>
 
-                                                                {{-- Ringkasan Tawaran --}}
-                                                                <div class="bg-emerald-50/70 border border-emerald-100 rounded-lg p-3.5 mb-4 text-xs space-y-1.5 text-gray-700">
+                                                                <div class="bg-farmer-100/60 border border-farmer-500/25 rounded-lg p-3.5 mb-4 text-xs space-y-1.5 text-neutral-700">
                                                                     <div class="flex justify-between">
-                                                                        <span class="text-gray-500">Pedagang:</span>
-                                                                        <span class="font-semibold text-gray-900">{{ $offer->trader->name }}</span>
+                                                                        <span class="text-neutral-500">Pedagang:</span>
+                                                                        <span class="font-semibold text-neutral-900">{{ $offer->trader->name }}</span>
                                                                     </div>
                                                                     <div class="flex justify-between">
-                                                                        <span class="text-gray-500">Komoditas:</span>
-                                                                        <span class="font-semibold text-gray-900">{{ $offer->commodity->name }}</span>
+                                                                        <span class="text-neutral-500">Komoditas:</span>
+                                                                        <span class="font-semibold text-neutral-900">{{ $offer->commodity->name }}</span>
                                                                     </div>
                                                                     <div class="flex justify-between">
-                                                                        <span class="text-gray-500">Alokasi Kapasitas:</span>
-                                                                        <span class="font-semibold text-emerald-800">{{ number_format($offer->offered_daily_capacity, 2, ',', '.') }} {{ $offer->commodity->unit }}/hari</span>
+                                                                        <span class="text-neutral-500">Alokasi Kapasitas:</span>
+                                                                        <span class="font-semibold text-farmer-700 tabular-nums">{{ number_format($offer->offered_daily_capacity, 2, ',', '.') }} {{ $offer->commodity->unit }}/hari</span>
                                                                     </div>
                                                                     <div class="flex justify-between">
-                                                                        <span class="text-gray-500">Harga Kesepakatan:</span>
-                                                                        <span class="font-semibold text-emerald-800">Rp {{ number_format($offer->offered_price, 2, ',', '.') }}/{{ $offer->commodity->unit }}</span>
+                                                                        <span class="text-neutral-500">Harga Kesepakatan:</span>
+                                                                        <span class="font-semibold text-farmer-700 tabular-nums">Rp {{ number_format($offer->offered_price, 2, ',', '.') }}/{{ $offer->commodity->unit }}</span>
                                                                     </div>
-                                                                    <div class="pt-2 border-t border-emerald-100 text-[11px] text-emerald-700">
+                                                                    <div class="pt-2 border-t border-farmer-500/20 text-[11px] text-farmer-700">
                                                                         Sisa kuota harian komoditas akan dikurangi dan ruang rekapitulasi harian akan otomatis dibuat.
                                                                     </div>
                                                                 </div>
 
-                                                                {{-- Input farmer_notes (opsional) --}}
                                                                 <div class="mb-4">
-                                                                    <label for="accept_notes_{{ $offer->id }}" class="block text-xs font-semibold text-gray-700 mb-1">
-                                                                        Pesan / Catatan Pengiriman <span class="text-gray-400 font-normal">(Opsional)</span>
+                                                                    <label for="accept_notes_{{ $offer->id }}" class="block text-xs font-semibold text-neutral-700 mb-1">
+                                                                        Pesan / Catatan Pengiriman <span class="text-neutral-500 font-normal">(Opsional)</span>
                                                                     </label>
                                                                     <textarea id="accept_notes_{{ $offer->id }}"
                                                                               name="farmer_notes"
                                                                               rows="3"
                                                                               maxlength="1000"
                                                                               placeholder="Catatan pengiriman atau jadwal mulai pasokan (opsional)"
-                                                                              class="w-full text-sm rounded-lg border-gray-300 focus:border-emerald-500 focus:ring focus:ring-emerald-200 transition"></textarea>
-                                                                    <p class="text-[11px] text-gray-400 mt-1">Maksimal 1.000 karakter. Pesan ini dapat dibaca oleh pedagang.</p>
+                                                                              class="w-full text-sm rounded-[6px] border-neutral-200 focus:border-brand-800 focus:ring-brand-800 font-sans text-neutral-900 transition"></textarea>
+                                                                    <p class="text-[11px] text-neutral-500 mt-1">Maksimal 1.000 karakter. Pesan ini dapat dibaca oleh pedagang.</p>
                                                                 </div>
 
-                                                                <div class="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
-                                                                    <button type="button"
-                                                                            @click="showAcceptModal = false"
-                                                                            class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-xs font-semibold text-gray-700 hover:bg-gray-50 transition shadow-sm">
+                                                                <div class="flex items-center justify-end gap-2 pt-3 border-t border-neutral-200">
+                                                                    <x-ui.button type="button" variant="secondary" size="md" @click="showAcceptModal = false">
                                                                         Batal
-                                                                    </button>
-                                                                    <button type="submit"
-                                                                            class="px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold hover:bg-emerald-700 transition shadow-sm flex items-center gap-1.5">
-                                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                                                        </svg>
+                                                                    </x-ui.button>
+                                                                    <x-ui.button type="submit" context="farmer" size="md" icon="check">
                                                                         Setujui Tawaran
-                                                                    </button>
+                                                                    </x-ui.button>
                                                                 </div>
                                                             </form>
                                                         </div>
@@ -338,7 +292,7 @@
                                                              x-transition:leave-start="opacity-100"
                                                              x-transition:leave-end="opacity-0"
                                                              @click="showRejectModal = false"
-                                                             class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+                                                             class="fixed inset-0 bg-neutral-900/50 transition-opacity"
                                                              aria-hidden="true"></div>
 
                                                         <div x-show="showRejectModal"
@@ -348,48 +302,43 @@
                                                              x-transition:leave="ease-in duration-200"
                                                              x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
                                                              x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                                                             class="relative inline-block w-full max-w-lg p-6 my-8 overflow-hidden text-left align-middle bg-white rounded-xl shadow-xl transform transition-all border border-gray-100">
-                                                            
+                                                             class="relative inline-block w-full max-w-lg p-6 my-8 overflow-hidden text-left align-middle bg-neutral-0 rounded-xl shadow-xl transform transition-all border border-neutral-200">
                                                             <form action="{{ route('farmer.offers.reject', $offer) }}" method="POST">
                                                                 @csrf
                                                                 @method('PATCH')
 
                                                                 <div class="flex items-center gap-3 mb-4">
-                                                                    <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-                                                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                                        </svg>
+                                                                    <div class="w-10 h-10 rounded-full bg-[#C43D3D]/15 text-error flex items-center justify-center shrink-0">
+                                                                        <x-ui.icon name="cross" class="w-5 h-5 text-error" />
                                                                     </div>
                                                                     <div>
-                                                                        <h3 class="text-lg font-bold text-gray-900" id="modal-title-reject-{{ $offer->id }}">
+                                                                        <h3 class="font-heading text-lg font-bold text-neutral-900" id="modal-title-reject-{{ $offer->id }}">
                                                                             Tolak Tawaran Pedagang
                                                                         </h3>
-                                                                        <p class="text-xs text-gray-500">
+                                                                        <p class="text-xs text-neutral-500">
                                                                             Berikan alasan penolakan agar pedagang mendapatkan transparansi.
                                                                         </p>
                                                                     </div>
                                                                 </div>
 
-                                                                {{-- Ringkasan Tawaran --}}
-                                                                <div class="bg-gray-50 border border-gray-200 rounded-lg p-3.5 mb-4 text-xs space-y-1.5 text-gray-700">
+                                                                <div class="bg-neutral-50 border border-neutral-200 rounded-lg p-3.5 mb-4 text-xs space-y-1.5 text-neutral-700">
                                                                     <div class="flex justify-between">
-                                                                        <span class="text-gray-500">Pedagang:</span>
-                                                                        <span class="font-semibold text-gray-900">{{ $offer->trader->name }}</span>
+                                                                        <span class="text-neutral-500">Pedagang:</span>
+                                                                        <span class="font-semibold text-neutral-900">{{ $offer->trader->name }}</span>
                                                                     </div>
                                                                     <div class="flex justify-between">
-                                                                        <span class="text-gray-500">Komoditas:</span>
-                                                                        <span class="font-semibold text-gray-900">{{ $offer->commodity->name }}</span>
+                                                                        <span class="text-neutral-500">Komoditas:</span>
+                                                                        <span class="font-semibold text-neutral-900">{{ $offer->commodity->name }}</span>
                                                                     </div>
                                                                     <div class="flex justify-between">
-                                                                        <span class="text-gray-500">Penawaran:</span>
-                                                                        <span class="font-medium text-gray-900">{{ number_format($offer->offered_daily_capacity, 2, ',', '.') }} {{ $offer->commodity->unit }}/hari @ Rp {{ number_format($offer->offered_price, 2, ',', '.') }}</span>
+                                                                        <span class="text-neutral-500">Penawaran:</span>
+                                                                        <span class="font-medium text-neutral-900 tabular-nums">{{ number_format($offer->offered_daily_capacity, 2, ',', '.') }} {{ $offer->commodity->unit }}/hari @ Rp {{ number_format($offer->offered_price, 2, ',', '.') }}</span>
                                                                     </div>
                                                                 </div>
 
-                                                                {{-- Input farmer_notes (wajib) --}}
                                                                 <div class="mb-4">
-                                                                    <label for="reject_notes_{{ $offer->id }}" class="block text-xs font-semibold text-gray-700 mb-1">
-                                                                        Alasan Penolakan <span class="text-rose-500 font-semibold">* (Wajib diisi)</span>
+                                                                    <label for="reject_notes_{{ $offer->id }}" class="block text-xs font-semibold text-neutral-700 mb-1">
+                                                                        Alasan Penolakan <span class="text-error font-semibold">* (Wajib diisi)</span>
                                                                     </label>
                                                                     <textarea id="reject_notes_{{ $offer->id }}"
                                                                               name="farmer_notes"
@@ -397,23 +346,17 @@
                                                                               required
                                                                               maxlength="1000"
                                                                               placeholder="Tuliskan alasan penolakan untuk pedagang..."
-                                                                              class="w-full text-sm rounded-lg border-gray-300 focus:border-rose-500 focus:ring focus:ring-rose-200 transition"></textarea>
-                                                                    <p class="text-[11px] text-gray-400 mt-1">Maksimal 1.000 karakter. Alasan ini akan dibaca langsung oleh pedagang.</p>
+                                                                              class="w-full text-sm rounded-[6px] border-neutral-200 focus:border-brand-800 focus:ring-brand-800 font-sans text-neutral-900 transition"></textarea>
+                                                                    <p class="text-[11px] text-neutral-500 mt-1">Maksimal 1.000 karakter. Alasan ini akan dibaca langsung oleh pedagang.</p>
                                                                 </div>
 
-                                                                <div class="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
-                                                                    <button type="button"
-                                                                            @click="showRejectModal = false"
-                                                                            class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-xs font-semibold text-gray-700 hover:bg-gray-50 transition shadow-sm">
+                                                                <div class="flex items-center justify-end gap-2 pt-3 border-t border-neutral-200">
+                                                                    <x-ui.button type="button" variant="secondary" size="md" @click="showRejectModal = false">
                                                                         Batal
-                                                                    </button>
-                                                                    <button type="submit"
-                                                                            class="px-4 py-2 bg-rose-600 text-white rounded-lg text-xs font-semibold hover:bg-rose-700 transition shadow-sm flex items-center gap-1.5">
-                                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                                        </svg>
+                                                                    </x-ui.button>
+                                                                    <x-ui.button type="submit" variant="danger" size="md" icon="cross">
                                                                         Tolak Tawaran
-                                                                    </button>
+                                                                    </x-ui.button>
                                                                 </div>
                                                             </form>
                                                         </div>
@@ -421,17 +364,17 @@
                                                 </div>
                                             @elseif ($offer->status === 'approved')
                                                 <div class="flex items-center justify-end gap-2">
-                                                    <span class="text-xs font-semibold text-emerald-700">
+                                                    <span class="text-xs font-semibold text-farmer-700">
                                                         Kontrak Aktif
                                                     </span>
                                                     @if ($offer->recapPeriod)
-                                                        <a href="{{ route('rekap.show', $offer->recapPeriod) }}" class="inline-flex items-center px-2.5 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-md text-xs font-semibold transition" title="Buka ruang rekapitulasi">
+                                                        <x-ui.button href="{{ route('rekap.show', $offer->recapPeriod) }}" context="farmer" size="sm">
                                                             Buka Ruang Rekap &rarr;
-                                                        </a>
+                                                        </x-ui.button>
                                                     @endif
                                                 </div>
                                             @else
-                                                <span class="text-xs text-gray-400">
+                                                <span class="text-xs text-neutral-500">
                                                     Telah Ditolak
                                                 </span>
                                             @endif
@@ -443,12 +386,12 @@
                     </div>
 
                     @if ($offers->hasPages())
-                        <div class="p-4 border-t border-gray-100">
+                        <div class="p-4 border-t border-neutral-200">
                             {{ $offers->links() }}
                         </div>
                     @endif
                 @endif
-            </div>
+            </x-ui.card>
 
         </div>
     </div>

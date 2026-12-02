@@ -73,5 +73,18 @@ class DesignSystemComponentsTest extends TestCase
         $response->assertSee('Inter', false);
         $response->assertSee('bg-neutral-50', false);
         $response->assertSee('text-neutral-900', false);
+        $response->assertSee('Vertical_Emerald.png', false);
+
+        $registerResponse = $this->get('/register');
+        $registerResponse->assertOk();
+        $registerResponse->assertSee('Vertical_Emerald.png', false);
+    }
+
+    public function test_welcome_and_navigation_render_official_brand_logos(): void
+    {
+        $welcome = $this->get('/');
+        $welcome->assertOk();
+        $welcome->assertSee('Horizontal_Emerald.png', false);
+        $welcome->assertSee('SI-TANI');
     }
 }
