@@ -58,20 +58,12 @@
             @endif
 
             {{-- Filter Status Tabs --}}
-            <div class="flex items-center gap-2 border-b border-neutral-200 pb-3 overflow-x-auto">
-                <a href="{{ route('farmer.offers.index') }}" class="px-3.5 py-1.5 rounded-[6px] text-xs font-semibold transition {{ !request('status') ? 'bg-farmer-700 text-white' : 'text-neutral-700 hover:bg-neutral-0 border border-transparent hover:border-neutral-200' }}">
-                    Semua ({{ $counts['all'] }})
-                </a>
-                <a href="{{ route('farmer.offers.index', ['status' => 'pending']) }}" class="px-3.5 py-1.5 rounded-[6px] text-xs font-semibold transition {{ request('status') === 'pending' ? 'bg-warning text-white' : 'text-neutral-700 hover:bg-neutral-0 border border-transparent hover:border-neutral-200' }}">
-                    Menunggu ({{ $counts['pending'] }})
-                </a>
-                <a href="{{ route('farmer.offers.index', ['status' => 'approved']) }}" class="px-3.5 py-1.5 rounded-[6px] text-xs font-semibold transition {{ request('status') === 'approved' ? 'bg-success text-white' : 'text-neutral-700 hover:bg-neutral-0 border border-transparent hover:border-neutral-200' }}">
-                    Disetujui ({{ $counts['approved'] }})
-                </a>
-                <a href="{{ route('farmer.offers.index', ['status' => 'rejected']) }}" class="px-3.5 py-1.5 rounded-[6px] text-xs font-semibold transition {{ request('status') === 'rejected' ? 'bg-error text-white' : 'text-neutral-700 hover:bg-neutral-0 border border-transparent hover:border-neutral-200' }}">
-                    Ditolak ({{ $counts['rejected'] }})
-                </a>
-            </div>
+            <x-ui.tabs :items="[
+                ['label' => 'Semua', 'href' => route('farmer.offers.index'), 'count' => $counts['all'], 'active' => !request('status')],
+                ['label' => 'Menunggu', 'href' => route('farmer.offers.index', ['status' => 'pending']), 'count' => $counts['pending'], 'active' => request('status') === 'pending'],
+                ['label' => 'Disetujui', 'href' => route('farmer.offers.index', ['status' => 'approved']), 'count' => $counts['approved'], 'active' => request('status') === 'approved'],
+                ['label' => 'Ditolak', 'href' => route('farmer.offers.index', ['status' => 'rejected']), 'count' => $counts['rejected'], 'active' => request('status') === 'rejected'],
+            ]" />
 
             {{-- Table Tawaran --}}
             <x-ui.card padding="p-0" class="overflow-hidden">
@@ -250,15 +242,14 @@
                                                                 </div>
 
                                                                 <div class="mb-4">
-                                                                    <label for="accept_notes_{{ $offer->id }}" class="block text-xs font-semibold text-neutral-700 mb-1">
-                                                                        Pesan / Catatan Pengiriman <span class="text-neutral-500 font-normal">(Opsional)</span>
-                                                                    </label>
-                                                                    <textarea id="accept_notes_{{ $offer->id }}"
-                                                                              name="farmer_notes"
-                                                                              rows="3"
-                                                                              maxlength="1000"
-                                                                              placeholder="Catatan pengiriman atau jadwal mulai pasokan (opsional)"
-                                                                              class="w-full text-sm rounded-[6px] border-neutral-200 focus:border-brand-800 focus:ring-brand-800 font-sans text-neutral-900 transition"></textarea>
+                                                                    <x-ui.textarea
+                                                                        id="accept_notes_{{ $offer->id }}"
+                                                                        label="Pesan / Catatan Pengiriman (Opsional)"
+                                                                        name="farmer_notes"
+                                                                        rows="3"
+                                                                        maxlength="1000"
+                                                                        placeholder="Catatan pengiriman atau jadwal mulai pasokan (opsional)"
+                                                                    />
                                                                     <p class="text-[11px] text-neutral-500 mt-1">Maksimal 1.000 karakter. Pesan ini dapat dibaca oleh pedagang.</p>
                                                                 </div>
 
@@ -337,16 +328,15 @@
                                                                 </div>
 
                                                                 <div class="mb-4">
-                                                                    <label for="reject_notes_{{ $offer->id }}" class="block text-xs font-semibold text-neutral-700 mb-1">
-                                                                        Alasan Penolakan <span class="text-error font-semibold">* (Wajib diisi)</span>
-                                                                    </label>
-                                                                    <textarea id="reject_notes_{{ $offer->id }}"
-                                                                              name="farmer_notes"
-                                                                              rows="3"
-                                                                              required
-                                                                              maxlength="1000"
-                                                                              placeholder="Tuliskan alasan penolakan untuk pedagang..."
-                                                                              class="w-full text-sm rounded-[6px] border-neutral-200 focus:border-brand-800 focus:ring-brand-800 font-sans text-neutral-900 transition"></textarea>
+                                                                    <x-ui.textarea
+                                                                        id="reject_notes_{{ $offer->id }}"
+                                                                        label="Alasan Penolakan (Wajib diisi)"
+                                                                        name="farmer_notes"
+                                                                        rows="3"
+                                                                        maxlength="1000"
+                                                                        required
+                                                                        placeholder="Tuliskan alasan penolakan untuk pedagang..."
+                                                                    />
                                                                     <p class="text-[11px] text-neutral-500 mt-1">Maksimal 1.000 karakter. Alasan ini akan dibaca langsung oleh pedagang.</p>
                                                                 </div>
 
@@ -386,8 +376,8 @@
                     </div>
 
                     @if ($offers->hasPages())
-                        <div class="p-4 border-t border-neutral-200">
-                            {{ $offers->links() }}
+                        <div class="p-4 border-t border-neutral-200 flex justify-end">
+                            <x-ui.pagination :paginator="$offers" />
                         </div>
                     @endif
                 @endif

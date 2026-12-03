@@ -1,19 +1,17 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <div>
-                <div class="flex items-center gap-2 mb-1">
-                    <a href="{{ route('trader.commodities.index') }}" class="text-xs text-neutral-500 hover:text-trader-800 font-medium transition">
-                        &larr; Kembali ke Katalog Komoditas
-                    </a>
-                </div>
-                <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
-                    {{ __('Detail Komoditas & Ajukan Tawaran') }}
-                </h2>
-                <p class="text-sm text-neutral-700 mt-0.5">
-                    Tinjau informasi hasil panen dan ajukan estimasi kapasitas harian serta harga acuan kontrak.
-                </p>
-            </div>
+        <div class="space-y-1.5">
+            <x-ui.breadcrumb :items="[
+                ['label' => 'Dashboard', 'href' => route('dashboard')],
+                ['label' => 'Cari Komoditas', 'href' => route('trader.commodities.index')],
+                ['label' => $commodity->name],
+            ]" />
+            <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
+                {{ __('Detail Komoditas & Ajukan Tawaran') }}
+            </h2>
+            <p class="text-sm text-neutral-700">
+                Tinjau informasi hasil panen dan ajukan estimasi kapasitas harian serta harga acuan kontrak.
+            </p>
         </div>
     </x-slot>
 
@@ -139,25 +137,43 @@
                                 </p>
                             </div>
 
-                            <form method="POST" action="{{ route('trader.offers.store', $commodity) }}" class="space-y-6">
+                            <form method="POST" action="{{ route('trader.offers.store', $commodity) }}" class="space-y-5">
                                 @csrf
 
                                 <div>
-                                    <x-input-label for="offered_daily_capacity" :value="__('Estimasi Kapasitas Harian yang Dibutuhkan (' . $commodity->unit . '/hari)')" />
-                                    <x-text-input id="offered_daily_capacity" name="offered_daily_capacity" type="number" step="0.01" min="0.01" max="{{ $commodity->remaining_daily_capacity }}" class="mt-1 block w-full tabular-nums" :value="old('offered_daily_capacity')" placeholder="Contoh: 50.00" required autofocus />
+                                    <x-ui.input
+                                        label="{{ __('Estimasi Kapasitas Harian yang Dibutuhkan (' . $commodity->unit . '/hari)') }}"
+                                        name="offered_daily_capacity"
+                                        type="number"
+                                        step="0.01"
+                                        min="0.01"
+                                        max="{{ $commodity->remaining_daily_capacity }}"
+                                        :value="old('offered_daily_capacity')"
+                                        placeholder="Contoh: 50.00"
+                                        class="tabular-nums"
+                                        required
+                                        autofocus
+                                    />
                                     <p class="mt-1 text-xs text-neutral-500">
                                         Maksimal <span class="font-semibold text-trader-800 tabular-nums">{{ number_format($commodity->remaining_daily_capacity, 2, ',', '.') }} {{ $commodity->unit }}/hari</span> sesuai sisa kapasitas saat ini.
                                     </p>
-                                    <x-input-error class="mt-2" :messages="$errors->get('offered_daily_capacity')" />
                                 </div>
 
                                 <div>
-                                    <x-input-label for="offered_price" :value="__('Estimasi Harga Penawaran Acuan (Rp per ' . $commodity->unit . ')')" />
-                                    <x-text-input id="offered_price" name="offered_price" type="number" step="0.01" min="1" class="mt-1 block w-full tabular-nums" :value="old('offered_price')" placeholder="Contoh: 15000.00" required />
+                                    <x-ui.input
+                                        label="{{ __('Estimasi Harga Penawaran Acuan (Rp per ' . $commodity->unit . ')') }}"
+                                        name="offered_price"
+                                        type="number"
+                                        step="0.01"
+                                        min="1"
+                                        :value="old('offered_price')"
+                                        placeholder="Contoh: 15000.00"
+                                        class="tabular-nums"
+                                        required
+                                    />
                                     <p class="mt-1 text-xs text-neutral-500">
                                         Harga acuan awal kesepakatan (format nominal Rupiah).
                                     </p>
-                                    <x-input-error class="mt-2" :messages="$errors->get('offered_price')" />
                                 </div>
 
                                 <div class="flex items-center justify-end gap-3 pt-4 border-t border-neutral-200">

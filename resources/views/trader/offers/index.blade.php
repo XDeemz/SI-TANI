@@ -157,8 +157,8 @@
                     </div>
 
                     @if ($offers->hasPages())
-                        <div class="p-4 border-t border-neutral-200">
-                            {{ $offers->links() }}
+                        <div class="p-4 border-t border-neutral-200 flex justify-end">
+                            <x-ui.pagination :paginator="$offers" />
                         </div>
                     @endif
                 @endif

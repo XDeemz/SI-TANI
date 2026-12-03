@@ -1,18 +1,15 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-                <div class="flex items-center gap-2 mb-1">
-                    <a href="{{ route('rekap.show', $recapPeriod) }}" class="text-xs text-brand-800 hover:text-brand-900 font-semibold transition">
-                        &larr; Ruang Rekapitulasi
-                    </a>
-                    <span class="text-neutral-500">&bull;</span>
-                    <span class="text-xs text-neutral-500">Nota Resmi Transaksi (F-12)</span>
-                </div>
-                <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
-                    Nota Transaksi: NOTA-{{ str_pad((string) $recapPeriod->id, 5, '0', STR_PAD_LEFT) }}
-                </h2>
-            </div>
+        <div class="space-y-1.5">
+            <x-ui.breadcrumb :items="[
+                ['label' => 'Dashboard', 'href' => route('dashboard')],
+                ['label' => 'Ruang Rekapitulasi', 'href' => route('rekap.index')],
+                ['label' => 'Kontrak #' . $recapPeriod->id, 'href' => route('rekap.show', $recapPeriod)],
+                ['label' => 'Nota Resmi'],
+            ]" />
+            <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
+                Nota Transaksi: NOTA-{{ str_pad((string) $recapPeriod->id, 5, '0', STR_PAD_LEFT) }}
+            </h2>
         </div>
     </x-slot>
 

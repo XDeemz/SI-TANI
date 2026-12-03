@@ -40,10 +40,8 @@
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-[6px] text-neutral-700 bg-neutral-0 hover:text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-800 transition ease-in-out duration-150">
                             <div>{{ Auth::user()->name }}</div>
 
-                            <div class="ms-1">
-                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                </svg>
+                            <div class="ms-1.5">
+                                <x-ui.icon name="angle-down" class="w-3.5 h-3.5 text-[#737D75]" />
                             </div>
                         </button>
                     </x-slot>
@@ -69,11 +67,13 @@
 
             <!-- Hamburger -->
             <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-[6px] text-[#46514A] hover:text-[#202923] hover:bg-[#F5F7F4] focus:outline-none focus:ring-2 focus:ring-[#205438]/20 transition">
+                    <span x-show="! open">
+                        <x-ui.icon name="menu-burger" class="w-5 h-5" />
+                    </span>
+                    <span x-show="open" x-cloak>
+                        <x-ui.icon name="cross" class="w-5 h-5" />
+                    </span>
                 </button>
             </div>
         </div>

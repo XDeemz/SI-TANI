@@ -3,7 +3,8 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <div class="flex items-center gap-2 mb-1">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold bg-trader-100 text-trader-800 rounded-full">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold bg-trader-100 text-trader-800 rounded-full">
                         <x-ui.icon name="shopping-bag" class="w-3.5 h-3.5 text-trader-800" />
                         Mode Pedagang
                     </span>
@@ -18,7 +19,8 @@
                 </p>
             </div>
             <div>
-                <x-ui.button href="{{ route('trader.offers.index') }}" variant="secondary" size="lg" icon="document-signed">
+                <x-ui.button href="{{ route('trader.offers.index') }}" variant="secondary" size="lg"
+                    icon="document-signed">
                     Tawaran Saya
                 </x-ui.button>
             </div>
@@ -45,26 +47,29 @@
 
             {{-- Filter & Search Card --}}
             <x-ui.card padding="p-6">
-                <form method="GET" action="{{ route('trader.commodities.index') }}" class="space-y-4 md:space-y-0 md:flex md:items-center md:gap-4">
+                <form method="GET" action="{{ route('trader.commodities.index') }}"
+                    class="space-y-4 md:space-y-0 md:flex md:items-center md:gap-4">
                     <div class="flex-1 relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-neutral-500">
+                        <div
+                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-neutral-500">
                             <x-ui.icon name="search" class="w-4 h-4 text-neutral-500" />
                         </div>
-                        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama komoditas, lokasi, atau deskripsi..." class="block w-full pl-10 pr-3 py-2 border border-neutral-200 rounded-[6px] font-sans text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-800 focus:border-brand-800" />
+                        <input type="text" name="search" value="{{ request('search') }}"
+                            placeholder="Cari nama komoditas, lokasi, atau deskripsi..."
+                            class="block w-full pl-10 pr-3 py-2 border border-neutral-200 rounded-[6px] font-sans text-sm text-neutral-900 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-800 focus:border-brand-800" />
                     </div>
 
                     <div class="flex items-center gap-4">
-                        <label class="inline-flex items-center text-sm text-neutral-700 cursor-pointer">
-                            <input type="checkbox" name="available_only" value="1" {{ request()->boolean('available_only') ? 'checked' : '' }} class="rounded border-neutral-200 text-trader-800 shadow-sm focus:ring-brand-800">
-                            <span class="ms-2">Hanya kapasitas tersedia (&gt; 0)</span>
-                        </label>
+                        <x-ui.checkbox name="available_only" value="1" :checked="request()->boolean('available_only')"
+                            label="Hanya kapasitas tersedia" />
 
                         <x-ui.button type="submit" context="trader" size="lg" icon="search">
                             Cari
                         </x-ui.button>
 
-                        @if(request()->hasAny(['search', 'available_only']))
-                            <a href="{{ route('trader.commodities.index') }}" class="text-xs text-neutral-500 hover:text-trader-800 underline">
+                        @if (request()->hasAny(['search', 'available_only']))
+                            <a href="{{ route('trader.commodities.index') }}"
+                                class="text-xs text-neutral-500 hover:text-trader-800 underline">
                                 Reset
                             </a>
                         @endif
@@ -75,16 +80,19 @@
             {{-- Grid Komoditas --}}
             @if ($commodities->isEmpty())
                 <x-ui.card padding="p-12" class="text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-trader-100 text-trader-800 rounded-full flex items-center justify-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-4 bg-trader-100 text-trader-800 rounded-full flex items-center justify-center">
                         <x-ui.icon name="search" class="w-8 h-8 text-trader-800" />
                     </div>
                     <h3 class="font-heading text-lg font-bold text-neutral-900">Tidak Ada Komoditas Ditemukan</h3>
                     <p class="text-sm text-neutral-700 mt-1 max-w-md mx-auto">
-                        Saat ini belum ada komoditas terbuka milik petani lain yang sesuai dengan kriteria pencarian Anda.
+                        Saat ini belum ada komoditas terbuka milik petani lain yang sesuai dengan kriteria pencarian
+                        Anda.
                     </p>
-                    @if(request()->hasAny(['search', 'available_only']))
+                    @if (request()->hasAny(['search', 'available_only']))
                         <div class="mt-4">
-                            <a href="{{ route('trader.commodities.index') }}" class="text-sm text-trader-800 hover:underline font-medium">
+                            <a href="{{ route('trader.commodities.index') }}"
+                                class="text-sm text-trader-800 hover:underline font-medium">
                                 Lihat Seluruh Komoditas Terbuka
                             </a>
                         </div>
@@ -93,27 +101,34 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach ($commodities as $commodity)
-                        <x-ui.card padding="p-0" class="hover:border-trader-500 transition flex flex-col justify-between overflow-hidden">
+                        <x-ui.card padding="p-0"
+                            class="hover:border-trader-500 transition flex flex-col justify-between overflow-hidden">
                             <div class="p-6">
                                 <div class="flex items-start justify-between gap-2 mb-3">
-                                    <h3 class="font-heading font-bold text-lg text-neutral-900 line-clamp-1" title="{{ $commodity->name }}">
+                                    <h3 class="font-heading font-bold text-lg text-neutral-900 line-clamp-1"
+                                        title="{{ $commodity->name }}">
                                         {{ $commodity->name }}
                                     </h3>
                                     @if ($commodity->remaining_daily_capacity > 0)
-                                        <x-ui.status-badge status="open" type="commodity" label="Tersedia" class="shrink-0" />
+                                        <x-ui.status-badge status="open" type="commodity" label="Tersedia"
+                                            class="shrink-0" />
                                     @else
-                                        <x-ui.status-badge status="closed" type="commodity" label="Kapasitas Penuh" class="shrink-0" />
+                                        <x-ui.status-badge status="closed" type="commodity" label="Kapasitas Penuh"
+                                            class="shrink-0" />
                                     @endif
                                 </div>
 
                                 {{-- Informasi Petani --}}
-                                <div class="text-xs text-neutral-500 mb-4 pb-3 border-b border-neutral-200 flex items-center justify-between gap-2">
+                                <div
+                                    class="text-xs text-neutral-500 mb-4 pb-3 border-b border-neutral-200 flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-1.5">
                                         <x-ui.icon name="user" class="w-3.5 h-3.5 text-neutral-500" />
-                                        <span>Petani: <span class="font-semibold text-neutral-700">{{ $commodity->farmer->name }}</span></span>
+                                        <span>Petani: <span
+                                                class="font-semibold text-neutral-700">{{ $commodity->farmer->name }}</span></span>
                                     </div>
                                     @if ($commodity->farmer->phone)
-                                        <span class="text-neutral-500 text-xs flex items-center gap-1 tabular-nums" title="Kontak Petani">
+                                        <span class="text-neutral-500 text-xs flex items-center gap-1 tabular-nums"
+                                            title="Kontak Petani">
                                             <x-ui.icon name="phone-call" class="w-3 h-3 text-neutral-500" />
                                             {{ $commodity->farmer->phone }}
                                         </span>
@@ -125,14 +140,18 @@
                                     <div class="flex items-center justify-between">
                                         <span class="text-neutral-500 text-xs">Sisa Kapasitas Harian:</span>
                                         <span class="font-bold text-trader-800 tabular-nums">
-                                            {{ number_format($commodity->remaining_daily_capacity, 2, ',', '.') }} {{ $commodity->unit }}/hari
+                                            {{ number_format($commodity->remaining_daily_capacity, 2, ',', '.') }}
+                                            {{ $commodity->unit }}/hari
                                         </span>
                                     </div>
                                     <div class="flex items-center justify-between text-xs text-neutral-500">
                                         <span>Kapasitas Awal:</span>
-                                        <span class="tabular-nums">{{ number_format($commodity->initial_daily_capacity, 2, ',', '.') }} {{ $commodity->unit }}/hari</span>
+                                        <span
+                                            class="tabular-nums">{{ number_format($commodity->initial_daily_capacity, 2, ',', '.') }}
+                                            {{ $commodity->unit }}/hari</span>
                                     </div>
-                                    <div class="flex items-center justify-between pt-2 border-t border-neutral-200 text-xs">
+                                    <div
+                                        class="flex items-center justify-between pt-2 border-t border-neutral-200 text-xs">
                                         <span class="text-neutral-500">Est. Masuk Panen:</span>
                                         <span class="font-medium text-neutral-900">
                                             {{ \Carbon\Carbon::parse($commodity->estimated_harvest_date)->translatedFormat('d M Y') }}
@@ -141,14 +160,16 @@
                                 </div>
 
                                 @if ($commodity->notes)
-                                    <div class="mt-4 p-3 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-neutral-700 line-clamp-2" title="{{ $commodity->notes }}">
+                                    <div class="mt-4 p-3 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-neutral-700 line-clamp-2"
+                                        title="{{ $commodity->notes }}">
                                         {{ $commodity->notes }}
                                     </div>
                                 @endif
                             </div>
 
                             <div class="p-4 bg-neutral-50 border-t border-neutral-200 flex items-center justify-end">
-                                <x-ui.button href="{{ route('trader.commodities.show', $commodity) }}" context="trader" size="md">
+                                <x-ui.button href="{{ route('trader.commodities.show', $commodity) }}" context="trader"
+                                    size="md">
                                     Ajukan Tawaran &rarr;
                                 </x-ui.button>
                             </div>
@@ -157,8 +178,8 @@
                 </div>
 
                 @if ($commodities->hasPages())
-                    <x-ui.card padding="p-4">
-                        {{ $commodities->links() }}
+                    <x-ui.card padding="p-4" class="flex justify-end">
+                        <x-ui.pagination :paginator="$commodities" />
                     </x-ui.card>
                 @endif
             @endif
