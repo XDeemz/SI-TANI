@@ -23,10 +23,11 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# Konfigurasi Agen AI (agar tidak ikut ter-push ke GitHub)
+# Konfigurasi Agen AI
 /.agents
 /.gemini
 /.antigravity
+
 /docs/
 
 # File sistem operasi (macOS / Windows)
