@@ -87,4 +87,53 @@ class DesignSystemComponentsTest extends TestCase
         $welcome->assertSee('Horizontal_Emerald.png', false);
         $welcome->assertSee('SI-TANI');
     }
+
+    public function test_form_controls_input_textarea_select_checkbox_radio_toggle_render_design_tokens(): void
+    {
+        $input = Blade::render('<x-ui.input label="Nama" name="name" placeholder="Isi nama" error="Wajib diisi" :required="true" />');
+        $this->assertStringContainsString('text-[#46514A]', $input);
+        $this->assertStringContainsString('border-[#C43D3D]', $input);
+        $this->assertStringContainsString('Wajib diisi', $input);
+
+        $disabledTextarea = Blade::render('<x-ui.textarea label="Catatan" name="notes" :disabled="true" />');
+        $this->assertStringContainsString('bg-[#E4E8E3]', $disabledTextarea);
+        $this->assertStringContainsString('disabled', $disabledTextarea);
+
+        $select = Blade::render('<x-ui.select label="Status" name="status" :options="[\'open\' => \'Terbuka\', \'closed\' => \'Tutup\']" selected="open" />');
+        $this->assertStringContainsString('hover:bg-[#E4E8E3]', $select);
+        $this->assertStringContainsString('<svg', $select);
+
+        $checkbox = Blade::render('<x-ui.checkbox label="Setuju" name="agree" :checked="true" />');
+        $this->assertStringContainsString('peer-checked:bg-[#205438]', $checkbox);
+
+        $radio = Blade::render('<x-ui.radio label="Tunai" name="method" value="cash" :checked="true" />');
+        $this->assertStringContainsString('peer-checked:border-[#205438]', $radio);
+
+        $toggle = Blade::render('<x-ui.toggle label="Aktifkan" name="active" :checked="true" />');
+        $this->assertStringContainsString('peer-checked:bg-[#205438]', $toggle);
+    }
+
+    public function test_navigation_and_date_picker_components_render_design_tokens(): void
+    {
+        $breadcrumb = Blade::render('<x-ui.breadcrumb :items="[[\'label\' => \'Beranda\', \'href\' => \'/\'], [\'label\' => \'Detail\']]" />');
+        $this->assertStringContainsString('text-[#205438]', $breadcrumb);
+        $this->assertStringContainsString('text-[#46514A]', $breadcrumb);
+
+        $tabs = Blade::render('<x-ui.tabs :items="[[\'label\' => \'Semua\', \'count\' => \'05\', \'active\' => true], [\'label\' => \'Menunggu\', \'count\' => \'02\']]" />');
+        $this->assertStringContainsString('border-[#205438]', $tabs);
+        $this->assertStringContainsString('bg-[#9CA3AF]', $tabs);
+
+        $pills = Blade::render('<x-ui.pills :items="[[\'label\' => \'Aktif\', \'count\' => 3, \'active\' => true], [\'label\' => \'Selesai\', \'count\' => 1]]" />');
+        $this->assertStringContainsString('bg-[#E4E8E3]', $pills);
+        $this->assertStringContainsString('bg-[#FFFFFF]', $pills);
+
+        $pagination = Blade::render('<x-ui.pagination :currentPage="2" :lastPage="3" baseUrl="/rekap" />');
+        $this->assertStringContainsString('bg-[#205438]', $pagination);
+        $this->assertStringContainsString('hover:bg-[#EAF2EC]', $pagination);
+
+        $picker = Blade::render('<x-ui.date-picker label="Periode" name="start_date" mode="range" value="2026-12-01" endValue="2026-12-10" />');
+        $this->assertStringContainsString('bg-[#EAF2EC]', $picker);
+        $this->assertStringContainsString('bg-[#205438]', $picker);
+        $this->assertStringContainsString('name="start_date_end"', $picker);
+    }
 }
