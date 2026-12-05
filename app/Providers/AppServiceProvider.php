@@ -7,6 +7,7 @@ use App\Models\RecapPeriod;
 use App\Policies\RecapItemPolicy;
 use App\Policies\RecapPeriodPolicy;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -26,5 +27,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(RecapPeriod::class, RecapPeriodPolicy::class);
         Gate::policy(RecapItem::class, RecapItemPolicy::class);
+
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
     }
 }
