@@ -13,9 +13,6 @@
                 <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
                     {{ __('Komoditas Saya') }}
                 </h2>
-                <p class="text-sm text-neutral-700 mt-0.5">
-                    Kelola daftar komoditas pertanian Anda, pantau sisa kapasitas harian, dan buka/tutup ketersediaan tawaran.
-                </p>
             </div>
             <div>
                 <x-ui.button href="{{ route('farmer.commodities.create') }}" context="farmer" size="lg" icon="plus">
@@ -51,8 +48,8 @@
                             <x-ui.icon name="leaf" class="w-8 h-8 text-farmer-700" />
                         </div>
                         <h3 class="font-heading text-lg font-bold text-neutral-900">Belum Ada Komoditas Terdaftar</h3>
-                        <p class="text-sm text-neutral-700 mt-1 max-w-md mx-auto">
-                            Anda belum mendaftarkan komoditas hasil tani. Mulai unggah komoditas Anda agar dapat dilihat dan ditawar oleh para pedagang.
+                        <p class="text-sm text-neutral-700 mt-1">
+                            Belum ada komoditas terdaftar.
                         </p>
                         <div class="mt-6">
                             <x-ui.button href="{{ route('farmer.commodities.create') }}" context="farmer" size="lg" icon="plus">
@@ -131,7 +128,7 @@
                                                     Edit
                                                 </x-ui.button>
 
-                                                <form action="{{ route('farmer.commodities.destroy', $commodity) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus komoditas ini?');">
+                                                <form action="{{ route('farmer.commodities.destroy', $commodity) }}" method="POST" onsubmit="return confirm('Hapus komoditas ini?');">
                                                     @csrf
                                                     @method('DELETE')
                                                     <x-ui.button type="submit" variant="danger" size="sm" icon="trash" title="Hapus komoditas">

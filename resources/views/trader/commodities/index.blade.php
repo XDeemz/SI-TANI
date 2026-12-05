@@ -14,9 +14,6 @@
                 <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
                     {{ __('Cari & Eksplorasi Komoditas') }}
                 </h2>
-                <p class="text-sm text-neutral-700 mt-0.5">
-                    Temukan komoditas pertanian terbuka milik petani lain untuk diajukan penawaran kontrak pra-panen.
-                </p>
             </div>
             <div>
                 <x-ui.button href="{{ route('trader.offers.index') }}" variant="secondary" size="lg"
@@ -85,9 +82,8 @@
                         <x-ui.icon name="search" class="w-8 h-8 text-trader-800" />
                     </div>
                     <h3 class="font-heading text-lg font-bold text-neutral-900">Tidak Ada Komoditas Ditemukan</h3>
-                    <p class="text-sm text-neutral-700 mt-1 max-w-md mx-auto">
-                        Saat ini belum ada komoditas terbuka milik petani lain yang sesuai dengan kriteria pencarian
-                        Anda.
+                    <p class="text-sm text-neutral-700 mt-1">
+                        Belum ada komoditas yang sesuai.
                     </p>
                     @if (request()->hasAny(['search', 'available_only']))
                         <div class="mt-4">

@@ -13,9 +13,6 @@
                 <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
                     {{ __('Tawaran Saya') }}
                 </h2>
-                <p class="text-sm text-neutral-700 mt-0.5">
-                    Pantau status penawaran kapasitas dan harga yang telah Anda ajukan kepada petani mitra.
-                </p>
             </div>
             <div>
                 <x-ui.button href="{{ route('trader.commodities.index') }}" context="trader" size="lg" icon="search">
@@ -49,9 +46,9 @@
                         <div class="w-16 h-16 mx-auto mb-4 bg-trader-100 text-trader-800 rounded-full flex items-center justify-center">
                             <x-ui.icon name="document-signed" class="w-8 h-8 text-trader-800" />
                         </div>
-                        <h3 class="font-heading text-lg font-bold text-neutral-900">Belum Ada Tawaran yang Diajukan</h3>
-                        <p class="text-sm text-neutral-700 mt-1 max-w-md mx-auto">
-                            Anda belum mengajukan tawaran pra-panen ke komoditas petani manapun. Kunjungi katalog komoditas untuk memulai kerja sama.
+                        <h3 class="font-heading text-lg font-bold text-neutral-900">Belum Ada Tawaran Diajukan</h3>
+                        <p class="text-sm text-neutral-700 mt-1">
+                            Belum ada tawaran kontrak aktif.
                         </p>
                         <div class="mt-6">
                             <x-ui.button href="{{ route('trader.commodities.index') }}" context="trader" size="lg">
@@ -135,7 +132,7 @@
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-right font-medium">
                                             @if ($offer->status === 'pending')
-                                                <form action="{{ route('trader.offers.destroy', $offer) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan tawaran ini?');" class="inline-block">
+                                                <form action="{{ route('trader.offers.destroy', $offer) }}" method="POST" onsubmit="return confirm('Batalkan tawaran ini?');" class="inline-block">
                                                     @csrf
                                                     @method('DELETE')
                                                     <x-ui.button type="submit" variant="danger" size="sm" icon="trash" title="Batalkan pengajuan tawaran">

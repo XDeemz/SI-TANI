@@ -18,10 +18,6 @@
                 <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
                     Lembar Rekap: {{ $recapPeriod->commodity->name }}
                 </h2>
-                <p class="text-sm text-neutral-700 mt-0.5">
-                    Ruang pencatatan setoran panen dan perhitungan tagihan harian terisolasi untuk pasangan 1 Petani
-                    &ndash; 1 Pedagang.
-                </p>
             </div>
             <div class="flex items-center gap-2">
                 <x-ui.button href="{{ route('rekap.index') }}" variant="secondary" size="md" icon="arrow-left">
@@ -52,35 +48,17 @@
             {{-- Indikator Peran Kontekstual Saat Ini --}}
             @if ($isTrader)
                 <div
-                    class="bg-trader-100 border border-trader-500/25 rounded-xl p-4 flex items-center gap-3 text-neutral-900">
-                    <div
-                        class="w-10 h-10 rounded-full bg-neutral-0 text-trader-800 flex items-center justify-center shrink-0 border border-trader-500/20">
-                        <x-ui.icon name="shopping-bag" class="w-5 h-5 text-trader-800" />
-                    </div>
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-trader-800 block">Indikator Akses:
-                            Pedagang</span>
-                        <p class="text-xs text-neutral-700 mt-0.5">
-                            Anda memiliki wewenang untuk mengontrol siklus periode (Mulai &amp; Akhiri Rekap) serta
-                            melakukan pencatatan harian bertahap pada lembar kerja sheet.
-                        </p>
-                    </div>
+                    class="bg-trader-100 border border-trader-500/25 rounded-xl px-4 py-3 flex items-center gap-3 text-neutral-900">
+                    <x-ui.icon name="shopping-bag" class="w-4 h-4 text-trader-800 shrink-0" />
+                    <span class="text-xs font-bold uppercase tracking-wider text-trader-800">Indikator Akses:
+                        Pedagang</span>
                 </div>
             @else
                 <div
-                    class="bg-farmer-100 border border-farmer-500/25 rounded-xl p-4 flex items-center gap-3 text-neutral-900">
-                    <div
-                        class="w-10 h-10 rounded-full bg-neutral-0 text-farmer-700 flex items-center justify-center shrink-0 border border-farmer-500/20">
-                        <x-ui.icon name="eye" class="w-5 h-5 text-farmer-700" />
-                    </div>
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-farmer-700 block">Indikator Akses:
-                            Petani (Mode Pantau — Read-Only)</span>
-                        <p class="text-xs text-neutral-700 mt-0.5">
-                            Anda dapat memantau realisasi setoran harian yang dicatat oleh pedagang. Tombol pelunasan
-                            akan aktif setelah pedagang mengakhiri periode rekap.
-                        </p>
-                    </div>
+                    class="bg-farmer-100 border border-farmer-500/25 rounded-xl px-4 py-3 flex items-center gap-3 text-neutral-900">
+                    <x-ui.icon name="eye" class="w-4 h-4 text-farmer-700 shrink-0" />
+                    <span class="text-xs font-bold uppercase tracking-wider text-farmer-700">Indikator Akses:
+                        Petani (Mode Pantau — Read-Only)</span>
                 </div>
             @endif
 
@@ -121,8 +99,7 @@
                                 class="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider block">Kapasitas
                                 Terkunci</span>
                             <span class="text-base font-bold text-neutral-900 mt-1 block tabular-nums">
-                                {{ number_format($recapPeriod->locked_capacity, 2, ',', '.') }}
-                                {{ $recapPeriod->commodity->unit }}/hari
+                                {{ number_format($recapPeriod->locked_capacity, 2, ',', '.') . ' ' . $recapPeriod->commodity->unit . '/hari' }}
                             </span>
                         </div>
                         <div class="bg-brand-100 border border-brand-600/25 rounded-xl p-3.5 text-center min-w-[160px]">
@@ -401,8 +378,7 @@
                                     Tagihan final telah dinyatakan <strong>Lunas / Selesai</strong>. Kapasitas harian
                                     terkunci sebesar
                                     <strong
-                                        class="tabular-nums">{{ number_format((float) $recapPeriod->locked_capacity, 2, ',', '.') }}
-                                        {{ $recapPeriod->commodity->unit }}/hari</strong>
+                                        class="tabular-nums">{{ number_format((float) $recapPeriod->locked_capacity, 2, ',', '.') . ' ' . $recapPeriod->commodity->unit . '/hari' }}</strong>
                                     telah dikembalikan ke komoditas terkait.
                                 @endif
                             </p>
@@ -504,8 +480,7 @@
                                     Status <strong>Lunas / Selesai</strong>
                                     tercatat{{ $recapPeriod->paid_at ? ' pada ' . $recapPeriod->paid_at->translatedFormat('d M Y, H:i') : '' }}.
                                     Kapasitas harian (<span
-                                        class="tabular-nums">{{ number_format((float) $recapPeriod->locked_capacity, 2, ',', '.') }}
-                                        {{ $recapPeriod->commodity->unit }}/hari</span>) telah dikembalikan.
+                                        class="tabular-nums">{{ number_format((float) $recapPeriod->locked_capacity, 2, ',', '.') . ' ' . $recapPeriod->commodity->unit . '/hari' }}</span>) telah dikembalikan.
                                 </p>
                             @else
                                 <p class="text-[11px] text-neutral-500">
@@ -766,8 +741,7 @@
                                     </td>
                                     <td
                                         class="px-6 py-4 whitespace-nowrap text-right font-semibold text-neutral-900 tabular-nums">
-                                        {{ number_format($item->net_weight, 2, ',', '.') }}
-                                        {{ $recapPeriod->commodity->unit }}
+                                        {{ number_format($item->net_weight, 2, ',', '.') . ' ' . $recapPeriod->commodity->unit }}
                                         @if ((float) $item->net_weight === 0.0)
                                             <span
                                                 class="ml-1 inline-block px-1.5 py-0.5 text-[10px] font-semibold bg-neutral-50 border border-neutral-200 text-neutral-700 rounded">Libur</span>
@@ -835,8 +809,7 @@
                                 <tr>
                                     <td colspan="2" class="px-6 py-4">Total</td>
                                     <td class="px-6 py-4 text-right tabular-nums">
-                                        {{ number_format($recapPeriod->recapItems->sum('net_weight'), 2, ',', '.') }}
-                                        {{ $recapPeriod->commodity->unit }}
+                                        {{ number_format($recapPeriod->recapItems->sum('net_weight'), 2, ',', '.') . ' ' . $recapPeriod->commodity->unit }}
                                     </td>
                                     <td class="px-6 py-4 text-right">-</td>
                                     <td class="px-6 py-4 text-right text-brand-900 text-base tabular-nums">

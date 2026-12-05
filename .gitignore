@@ -23,13 +23,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# Konfigurasi Agen AI
-/.agents
-/.gemini
-/.antigravity
-
-/docs/
-
 # File sistem operasi (macOS / Windows)
 .DS_Store
 Thumbs.db

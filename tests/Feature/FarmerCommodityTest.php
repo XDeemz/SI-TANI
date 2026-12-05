@@ -441,4 +441,32 @@ class FarmerCommodityTest extends TestCase
         $response->assertSessionHas('error');
         $this->assertDatabaseHas('commodities', ['id' => $commodity->id]);
     }
+
+    public function test_farmer_cannot_delete_commodity_with_pending_offer_or_paid_recap_history(): void
+    {
+        $farmer = User::factory()->create();
+        $trader = User::factory()->create();
+
+        $commodityWithPending = Commodity::create([
+            'farmer_id' => $farmer->id,
+            'name' => 'Tomat Pending',
+            'unit' => 'kg',
+            'initial_daily_capacity' => 100,
+            'remaining_daily_capacity' => 100,
+            'estimated_harvest_date' => now()->addDays(5)->toDateString(),
+            'status' => 'open',
+        ]);
+
+        CommodityOffer::create([
+            'commodity_id' => $commodityWithPending->id,
+            'trader_id' => $trader->id,
+            'offered_daily_capacity' => 20,
+            'offered_price' => 10000,
+            'status' => 'pending',
+        ]);
+
+        $this->actingAs($farmer)->delete("/farmer/commodities/{$commodityWithPending->id}")
+            ->assertSessionHas('error');
+        $this->assertDatabaseHas('commodities', ['id' => $commodityWithPending->id]);
+    }
 }

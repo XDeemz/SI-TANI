@@ -9,9 +9,6 @@
             <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
                 {{ __('Ubah Komoditas: ') }} {{ $commodity->name }}
             </h2>
-            <p class="text-sm text-neutral-700">
-                Perbarui informasi kapasitas, tanggal panen, atau catatan komoditas ini.
-            </p>
         </div>
     </x-slot>
 
@@ -26,10 +23,10 @@
                         </div>
                         <div>
                             <h3 class="font-heading text-sm font-semibold text-neutral-900">
-                                Kapasitas Sedang Terkunci oleh Kontrak Aktif
+                                Kapasitas Terkunci Kontrak Aktif
                             </h3>
                             <p class="text-xs text-neutral-700 mt-1">
-                                Sebesar <span class="font-bold tabular-nums">{{ number_format($lockedCapacity, 2, ',', '.') }} {{ $commodity->unit }}/hari</span> sedang dialokasikan untuk tawaran yang telah disetujui. Oleh karena itu, estimasi kapasitas harian awal yang baru tidak boleh kurang dari nilai tersebut.
+                                Minimal kapasitas baru: <span class="font-bold tabular-nums">{{ number_format($lockedCapacity, 2, ',', '.') }} {{ $commodity->unit }}/hari</span>.
                             </p>
                         </div>
                     </div>

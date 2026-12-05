@@ -14,10 +14,6 @@
                 <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
                     {{ __('Ruang Rekapitulasi Kontrak') }}
                 </h2>
-                <p class="text-sm text-neutral-700 mt-0.5">
-                    Kelola dan pantau lembar pencatatan setoran panen harian yang terisolasi untuk setiap pasangan (1
-                    Petani &ndash; 1 Pedagang).
-                </p>
             </div>
             <div class="flex items-center gap-2">
                 <x-ui.button href="{{ route('dashboard') }}" variant="secondary" size="md" icon="arrow-left">
@@ -74,32 +70,17 @@
                 </button>
             </div>
 
-            {{-- TAB: SEBAGAI PEDAGANG (BLUE #245C83 / #EAF2FA) --}}
+            {{-- TAB: SEBAGAI PEDAGANG --}}
             <div x-show="activeTab === 'trader'" class="space-y-6">
-                <div
-                    class="bg-trader-100 border border-trader-500/25 rounded-xl p-4 flex items-start gap-3 text-neutral-900">
-                    <div class="p-2 bg-neutral-0 text-trader-800 rounded-lg shrink-0 border border-trader-500/20">
-                        <x-ui.icon name="info" class="w-4 h-4 text-trader-800" />
-                    </div>
-                    <div class="text-xs leading-relaxed">
-                        <span class="font-bold text-sm block mb-0.5 text-trader-800">Peran Anda: Pedagang</span>
-                        Pada ruang rekap berikut, Anda bertindak sebagai pembeli. Anda memiliki wewenang untuk
-                        <strong>memulai periode</strong>, <strong>mengisi baris setoran panen harian (sheet)</strong>,
-                        dan <strong>mengakhiri periode</strong> untuk mengunci tagihan akhir.
-                    </div>
-                </div>
-
                 @if ($traderRecaps->isEmpty())
                     <x-ui.card padding="p-12" class="text-center">
                         <div
                             class="w-16 h-16 mx-auto mb-4 bg-trader-100 text-trader-800 rounded-full flex items-center justify-center">
                             <x-ui.icon name="document" class="w-8 h-8 text-trader-800" />
                         </div>
-                        <h3 class="font-heading text-lg font-bold text-neutral-900">Belum Ada Ruang Rekap Sebagai
-                            Pedagang</h3>
-                        <p class="text-sm text-neutral-700 mt-1 max-w-md mx-auto">
-                            Ruang rekapitulasi akan otomatis dibuat begitu penawaran kontrak yang Anda ajukan disetujui
-                            oleh petani pemilik komoditas.
+                        <h3 class="font-heading text-lg font-bold text-neutral-900">Belum Ada Ruang Rekap Pedagang</h3>
+                        <p class="text-sm text-neutral-700 mt-1">
+                            Dibuat otomatis saat tawaran disetujui.
                         </p>
                         <div class="mt-6 flex flex-wrap justify-center gap-3">
                             <x-ui.button href="{{ route('trader.commodities.index') }}" context="trader" size="lg">
@@ -156,8 +137,7 @@
                                         <div class="bg-trader-100/70 p-2.5 rounded-lg border border-trader-500/20">
                                             <span class="text-neutral-700 block text-[11px]">Kapasitas Terkunci:</span>
                                             <span class="font-bold text-trader-800 text-sm mt-0.5 block tabular-nums">
-                                                {{ number_format($period->locked_capacity, 2, ',', '.') }}
-                                                {{ $period->commodity->unit }}/hari
+                                                {{ number_format($period->locked_capacity, 2, ',', '.') . ' ' . $period->commodity->unit . '/hari' }}
                                             </span>
                                         </div>
                                         <div class="bg-brand-100/70 p-2.5 rounded-lg border border-brand-600/20">
@@ -185,33 +165,17 @@
                 @endif
             </div>
 
-            {{-- TAB: SEBAGAI PETANI (OLIVE #526F35 / #EAF0E2) --}}
+            {{-- TAB: SEBAGAI PETANI --}}
             <div x-show="activeTab === 'farmer'" class="space-y-6" style="display: none;">
-                <div
-                    class="bg-farmer-100 border border-farmer-500/25 rounded-xl p-4 flex items-start gap-3 text-neutral-900">
-                    <div class="p-2 bg-neutral-0 text-farmer-700 rounded-lg shrink-0 border border-farmer-500/20">
-                        <x-ui.icon name="info" class="w-4 h-4 text-farmer-700" />
-                    </div>
-                    <div class="text-xs leading-relaxed">
-                        <span class="font-bold text-sm block mb-0.5 text-farmer-700">Peran Anda: Petani</span>
-                        Pada ruang rekap berikut, Anda bertindak sebagai penjual/pemilik hasil panen. Akses Anda
-                        bersifat <strong>pemantauan (read-only)</strong> terhadap pencatatan setoran harian oleh
-                        pedagang, serta Anda memiliki wewenang untuk <strong>menandai lunas</strong> transaksi saat
-                        pembayaran telah diterima.
-                    </div>
-                </div>
-
                 @if ($farmerRecaps->isEmpty())
                     <x-ui.card padding="p-12" class="text-center">
                         <div
                             class="w-16 h-16 mx-auto mb-4 bg-farmer-100 text-farmer-700 rounded-full flex items-center justify-center">
                             <x-ui.icon name="document" class="w-8 h-8 text-farmer-700" />
                         </div>
-                        <h3 class="font-heading text-lg font-bold text-neutral-900">Belum Ada Ruang Rekap Sebagai
-                            Petani</h3>
-                        <p class="text-sm text-neutral-700 mt-1 max-w-md mx-auto">
-                            Saat Anda menyetujui tawaran kontrak dari pedagang mitra, sistem otomatis membentuk ruang
-                            rekapitulasi terpisah di tab ini.
+                        <h3 class="font-heading text-lg font-bold text-neutral-900">Belum Ada Ruang Rekap Petani</h3>
+                        <p class="text-sm text-neutral-700 mt-1">
+                            Dibuat otomatis saat tawaran disetujui.
                         </p>
                         <div class="mt-6 flex flex-wrap justify-center gap-3">
                             <x-ui.button href="{{ route('farmer.offers.index') }}" context="farmer" size="lg">
@@ -270,8 +234,7 @@
                                         <div class="bg-farmer-100/70 p-2.5 rounded-lg border border-farmer-500/20">
                                             <span class="text-neutral-700 block text-[11px]">Kapasitas Terkunci:</span>
                                             <span class="font-bold text-farmer-700 text-sm mt-0.5 block tabular-nums">
-                                                {{ number_format($period->locked_capacity, 2, ',', '.') }}
-                                                {{ $period->commodity->unit }}/hari
+                                                {{ number_format($period->locked_capacity, 2, ',', '.') . ' ' . $period->commodity->unit . '/hari' }}
                                             </span>
                                         </div>
                                         <div class="bg-brand-100/70 p-2.5 rounded-lg border border-brand-600/20">

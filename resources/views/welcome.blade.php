@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ config('app.name', 'SI-TANI') }} — Sistem Pemesanan &amp; Rekapitulasi Hasil Tani</title>
+        <title>{{ config('app.name', 'SI-TANI') }} — Pemesanan &amp; Rekap Hasil Tani</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,15 +44,15 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-7 space-y-4">
                         <div class="text-xs font-semibold uppercase tracking-wider text-[#205438]">
-                            Sistem Informasi Pemesanan &amp; Rekapitulasi Hasil Tani
+                            Pemesanan &amp; Rekapitulasi Harian Hasil Tani
                         </div>
 
                         <h1 class="font-heading font-bold text-[32px] lg:text-[40px] leading-[1.2] text-[#202923]">
-                            Kontrak Pra-Panen dan Pencatatan Setoran Harian
+                            Kontrak Pra-Panen dan Rekap Setoran Harian
                         </h1>
 
-                        <p class="text-[16px] text-[#46514A] leading-relaxed max-w-2xl">
-                            Satu akun untuk mengelola penawaran kapasitas panen sebagai <strong>Petani</strong> maupun pencatatan realisasi harian dan tagihan sebagai <strong>Pedagang</strong>.
+                        <p class="text-[16px] text-[#46514A]">
+                            Satu akun untuk penawaran panen, pencatatan bobot aktual, dan nota tagihan.
                         </p>
 
                         <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -74,64 +74,62 @@
                     </div>
 
                     <div class="lg:col-span-5">
-                        <x-ui.card padding="p-6" class="space-y-4">
-                            <h2 class="font-heading font-bold text-base text-[#202923] pb-3 border-b border-[#E4E8E3]">
-                                Ringkasan Alur Operasional
+                        <x-ui.card padding="p-6" class="space-y-3">
+                            <h2 class="font-heading font-bold text-base text-[#202923] pb-2.5 border-b border-[#E4E8E3]">
+                                Peran Kontekstual
                             </h2>
 
-                            <div class="space-y-3 text-xs">
-                                <div class="p-3.5 rounded-[6px] bg-[#EAF0E2] border border-[#526F35]/20 space-y-1">
-                                    <div class="flex items-center gap-2 font-bold text-[#526F35] uppercase tracking-wider">
-                                        <x-ui.icon name="leaf" class="w-4 h-4 text-[#526F35]" />
-                                        <span>Peran Petani (Penjual)</span>
-                                    </div>
-                                    <p class="text-[#46514A] leading-relaxed">
-                                        Kelola komoditas &amp; kapasitas harian, tinjau tawaran masuk, pantau sheet setoran, dan konfirmasi pelunasan.
-                                    </p>
+                            <div class="p-3.5 rounded-[6px] bg-[#EAF0E2] border border-[#526F35]/20 space-y-1">
+                                <div class="flex items-center gap-2 text-xs font-bold text-[#526F35] uppercase tracking-wider">
+                                    <x-ui.icon name="leaf" class="w-4 h-4 text-[#526F35]" />
+                                    <span>Petani (Penjual)</span>
                                 </div>
+                                <p class="text-xs text-[#46514A]">
+                                    Kelola komoditas, tinjau tawaran, dan konfirmasi pelunasan.
+                                </p>
+                            </div>
 
-                                <div class="p-3.5 rounded-[6px] bg-[#EAF2FA] border border-[#245C83]/20 space-y-1">
-                                    <div class="flex items-center gap-2 font-bold text-[#245C83] uppercase tracking-wider">
-                                        <x-ui.icon name="shopping-bag" class="w-4 h-4 text-[#245C83]" />
-                                        <span>Peran Pedagang (Pembeli)</span>
-                                    </div>
-                                    <p class="text-[#46514A] leading-relaxed">
-                                        Cari komoditas terbuka, ajukan tawaran acuan, jalankan periode rekap, dan catat bobot serta harga aktual harian.
-                                    </p>
+                            <div class="p-3.5 rounded-[6px] bg-[#EAF2FA] border border-[#245C83]/20 space-y-1">
+                                <div class="flex items-center gap-2 text-xs font-bold text-[#245C83] uppercase tracking-wider">
+                                    <x-ui.icon name="shopping-bag" class="w-4 h-4 text-[#245C83]" />
+                                    <span>Pedagang (Pembeli)</span>
                                 </div>
+                                <p class="text-xs text-[#46514A]">
+                                    Cari komoditas, ajukan tawaran, dan catat realisasi harian.
+                                </p>
                             </div>
                         </x-ui.card>
                     </div>
                 </div>
 
                 <div class="border-t border-[#E4E8E3] pt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="space-y-1.5">
+                    <div class="space-y-1">
                         <div class="flex items-center gap-2 text-sm font-heading font-semibold text-[#202923]">
                             <x-ui.icon name="box" class="w-4 h-4 text-[#526F35]" />
                             <span>Ruang Rekap Terisolasi</span>
                         </div>
                         <p class="text-sm text-[#46514A]">
-                            Setiap pasangan 1 Petani &ndash; 1 Pedagang memiliki ruang pencatatan dan total tagihan terpisah.
+                            Pencatatan terpisah per pasangan 1 Petani &ndash; 1 Pedagang.
                         </p>
                     </div>
 
-                    <div class="space-y-1.5">
+                    <div class="space-y-1">
                         <div class="flex items-center gap-2 text-sm font-heading font-semibold text-[#202923]">
                             <x-ui.icon name="list-check" class="w-4 h-4 text-[#245C83]" />
-                            <span>Lembar Rekap Harian (Sheet)</span>
+                            <span>Lembar Rekap Harian</span>
                         </div>
                         <p class="text-sm text-[#46514A]">
-                            Pencatatan bobot aktual dan harga pasar per tanggal transaksi dengan presisi dua desimal.
+                            Input bobot bersih dan harga aktual per tanggal transaksi.
                         </p>
                     </div>
 
-                    <div class="space-y-1.5">
+                    <div class="space-y-1">
                         <div class="flex items-center gap-2 text-sm font-heading font-semibold text-[#202923]">
                             <x-ui.icon name="print" class="w-4 h-4 text-[#205438]" />
                             <span>Nota Resmi Siap Cetak</span>
                         </div>
                         <p class="text-sm text-[#46514A]">
-                            Konfirmasi pelunasan non-integrasi beserta nota resmi siap cetak untuk arsip transaksi.
+                            Ringkasan tagihan final dan arsip nota siap cetak.
                         </p>
                     </div>
                 </div>
@@ -141,7 +139,7 @@
         <footer class="border-t border-[#E4E8E3] bg-[#FFFFFF] py-5">
             <div class="max-w-7xl mx-auto px-4 md:px-8 xl:px-20 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#737D75]">
                 <span>&copy; {{ date('Y') }} SI-TANI</span>
-                <span>Pembayaran Non-Integrasi (Tunai / Rekening / QRIS)</span>
+                <span>Pembayaran Tunai / Rekening / QRIS Non-Integrasi</span>
             </div>
         </footer>
     </body>

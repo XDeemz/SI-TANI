@@ -66,7 +66,7 @@
                 autocomplete="tel"
                 class="tabular-nums"
             />
-            <p class="mt-1 text-xs text-[#737D75]">Nomor ini digunakan untuk koordinasi transaksi antara Petani dan Pedagang.</p>
+            <p class="mt-1 text-xs text-[#737D75]">Nomor kontak untuk koordinasi transaksi.</p>
         </div>
 
         <div>
@@ -75,9 +75,9 @@
                 name="payment_info"
                 :value="old('payment_info', $user->payment_info)"
                 rows="3"
-                placeholder="Contoh: Transfer Bank Mandiri 123-456-7890 a.n. Budi Santoso atau scan QRIS saat serah terima"
+                placeholder="Bank Mandiri 123-456-7890 a.n. Budi / QRIS"
             />
-            <p class="mt-1 text-xs text-[#737D75]">Informasi ini akan ditampilkan pada tab rekapitulasi dan nota ketika Anda bertindak sebagai Petani penerima pembayaran.</p>
+            <p class="mt-1 text-xs text-[#737D75]">Ditampilkan pada tab rekap dan nota sebagai Petani.</p>
         </div>
 
         <div class="flex items-center gap-4">

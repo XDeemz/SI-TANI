@@ -90,15 +90,25 @@ class RecapPeriodController extends Controller
     {
         $this->authorize('close', $recapPeriod);
 
-        $totalAmount = round((float) $recapPeriod->recapItems()->sum('subtotal'), 2);
+        $totalAmount = 0.0;
 
-        $recapPeriod->update([
-            'status' => 'closed',
-            'ended_at' => now(),
-            'total_amount' => $totalAmount,
-        ]);
+        DB::transaction(function () use ($recapPeriod, &$totalAmount): void {
+            $lockedPeriod = RecapPeriod::whereKey($recapPeriod->id)->lockForUpdate()->firstOrFail();
 
-        return back()->with('success', 'Periode rekapitulasi berhasil diakhiri dan dikunci. Total tagihan akhir sebesar ' . RecapPeriod::formatRupiah($totalAmount) . ' telah difinalisasi.');
+            if ($lockedPeriod->status !== 'active') {
+                abort(403, 'Periode rekapitulasi tidak dalam status aktif.');
+            }
+
+            $totalAmount = round((float) $lockedPeriod->recapItems()->sum('subtotal'), 2);
+
+            $lockedPeriod->update([
+                'status' => 'closed',
+                'ended_at' => now(),
+                'total_amount' => $totalAmount,
+            ]);
+        });
+
+        return back()->with('success', 'Periode rekapitulasi diakhiri. Total tagihan: ' . RecapPeriod::formatRupiah($totalAmount) . '.');
     }
 
     /**

@@ -9,9 +9,6 @@
             <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
                 {{ __('Detail Komoditas & Ajukan Tawaran') }}
             </h2>
-            <p class="text-sm text-neutral-700">
-                Tinjau informasi hasil panen dan ajukan estimasi kapasitas harian serta harga acuan kontrak.
-            </p>
         </div>
     </x-slot>
 
@@ -119,22 +116,12 @@
                             </div>
                         </x-ui.card>
                     @else
-                        <x-ui.card padding="p-6 sm:p-8" class="space-y-6">
-                            <div>
-                                <h3 class="font-heading text-lg font-bold text-neutral-900">Form Pengajuan Penawaran Kontrak</h3>
-                                <p class="text-xs text-neutral-500 mt-1">
-                                    Tentukan estimasi alokasi kapasitas panen harian yang Anda butuhkan dan harga acuan yang Anda ajukan kepada petani.
-                                </p>
-                            </div>
+                        <x-ui.card padding="p-6 sm:p-8" class="space-y-5">
+                            <h3 class="font-heading text-lg font-bold text-neutral-900">Form Pengajuan Tawaran</h3>
 
-                            <div class="p-4 bg-[#B7791F]/10 rounded-lg border border-warning/30 text-xs text-neutral-900 space-y-1">
-                                <span class="font-bold flex items-center gap-1.5 text-warning">
-                                    <x-ui.icon name="info" class="w-4 h-4 text-warning" />
-                                    Prinsip Penawaran Pra-Panen SI-TANI:
-                                </span>
-                                <p class="leading-relaxed text-neutral-700">
-                                    Kapasitas harian dan harga yang diajukan hanyalah <strong>bahan pertimbangan awal</strong> bagi petani. Sesuai kesepakatan fleksibel agrikultur, tagihan akhir dihitung berdasarkan akumulasi pencatatan harian aktual saat panen berlangsung.
-                                </p>
+                            <div class="p-3.5 bg-[#B7791F]/10 rounded-lg border border-warning/30 text-xs text-neutral-900 flex items-start gap-2">
+                                <x-ui.icon name="info" class="w-4 h-4 text-warning shrink-0 mt-0.5" />
+                                <span>Kapasitas dan harga awal bersifat acuan; tagihan akhir mengikuti realisasi harian.</span>
                             </div>
 
                             <form method="POST" action="{{ route('trader.offers.store', $commodity) }}" class="space-y-5">

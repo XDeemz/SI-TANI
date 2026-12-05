@@ -13,9 +13,6 @@
                 <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
                     {{ __('Tawaran Masuk') }}
                 </h2>
-                <p class="text-sm text-neutral-700 mt-0.5">
-                    Tinjau dan proses penawaran estimasi kuota harian dan harga dari pedagang untuk komoditas Anda.
-                </p>
             </div>
             <div>
                 <x-ui.button href="{{ route('farmer.commodities.index') }}" variant="secondary" size="lg" icon="box">
@@ -73,8 +70,8 @@
                             <x-ui.icon name="document" class="w-8 h-8 text-farmer-700" />
                         </div>
                         <h3 class="font-heading text-lg font-bold text-neutral-900">Tidak Ada Tawaran Masuk</h3>
-                        <p class="text-sm text-neutral-700 mt-1 max-w-md mx-auto">
-                            Saat ini belum ada tawaran dari pedagang yang sesuai dengan kriteria filter yang Anda pilih.
+                        <p class="text-sm text-neutral-700 mt-1">
+                            Belum ada tawaran pada filter ini.
                         </p>
                     </div>
                 @else

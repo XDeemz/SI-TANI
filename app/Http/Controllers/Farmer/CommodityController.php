@@ -129,17 +129,14 @@ class CommodityController extends Controller
     }
 
     /**
-     * Hapus komoditas jika belum ada tawaran yang disetujui atau periode rekap aktif.
+     * Hapus komoditas jika belum memiliki riwayat tawaran atau periode rekap.
      */
     public function destroy(Commodity $commodity): RedirectResponse
     {
         Gate::authorize('delete', $commodity);
 
-        $hasApprovedOffers = $commodity->offers()->whereIn('status', ['approved', 'accepted'])->exists();
-        $hasActiveRecaps = $commodity->recapPeriods()->whereIn('status', ['ready', 'active', 'closed'])->exists();
-
-        if ($hasApprovedOffers || $hasActiveRecaps) {
-            return back()->with('error', 'Komoditas tidak dapat dihapus karena sudah memiliki kesepakatan tawaran yang disetujui atau periode rekapitulasi yang sedang berjalan.');
+        if ($commodity->offers()->exists() || $commodity->recapPeriods()->exists()) {
+            return back()->with('error', 'Komoditas memiliki riwayat tawaran atau transaksi rekap.');
         }
 
         $commodity->delete();

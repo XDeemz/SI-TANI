@@ -9,9 +9,6 @@
             <h2 class="font-heading font-bold text-2xl text-neutral-900 leading-tight">
                 {{ __('Tambah Komoditas Baru') }}
             </h2>
-            <p class="text-sm text-neutral-700">
-                Daftarkan komoditas agrikultur hasil panen Anda untuk ditawarkan kepada pedagang mitra.
-            </p>
         </div>
     </x-slot>
 
@@ -42,7 +39,7 @@
                                 placeholder="kg, ton, ikat, kuintal"
                                 required
                             />
-                            <p class="mt-1 text-xs text-neutral-500">Satuan bobot yang digunakan saat setoran harian (default: kg).</p>
+                            <p class="mt-1 text-xs text-neutral-500">Default: kg.</p>
                         </div>
 
                         <div>
@@ -53,11 +50,11 @@
                                 step="0.01"
                                 min="0.01"
                                 :value="old('initial_daily_capacity')"
-                                placeholder="Contoh: 150.00"
+                                placeholder="150.00"
                                 class="tabular-nums"
                                 required
                             />
-                            <p class="mt-1 text-xs text-neutral-500">Kapasitas harian acuan awal. Sisa kapasitas harian akan otomatis diisi sama.</p>
+                            <p class="mt-1 text-xs text-neutral-500">Otomatis menjadi sisa kapasitas awal.</p>
                         </div>
                     </div>
 
@@ -70,7 +67,7 @@
                                 :value="old('estimated_harvest_date')"
                                 required
                             />
-                            <p class="mt-1 text-xs text-neutral-500">Perkiraan tanggal dimulainya setoran hasil panen.</p>
+                            <p class="mt-1 text-xs text-neutral-500">Perkiraan tanggal panen dimulai.</p>
                         </div>
 
                         <div>
@@ -84,7 +81,7 @@
                                 :selected="old('status', 'open')"
                                 required
                             />
-                            <p class="mt-1 text-xs text-neutral-500">Dapat diubah secara manual kapan saja oleh Anda.</p>
+                            <p class="mt-1 text-xs text-neutral-500">Dapat diubah kapan saja.</p>
                         </div>
                     </div>
 
@@ -94,9 +91,8 @@
                             name="notes"
                             rows="3"
                             :value="old('notes')"
-                            placeholder="Contoh: Lokasi panen di Desa Subur, pengambilan pagi hari pukul 06.00 WIB, kualitas sortiran grade A."
+                            placeholder="Lokasi panen, jadwal ambil, atau kualitas."
                         />
-                        <p class="mt-1 text-xs text-neutral-500">Berikan detail kualitas atau instruksi khusus bagi pedagang.</p>
                     </div>
 
                     <div class="flex items-center justify-end gap-3 pt-4 border-t border-neutral-200">
